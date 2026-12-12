@@ -7,8 +7,14 @@ use Jawira\SanitizerTests\Dummies\Label;
 use Jawira\SanitizerTests\Dummies\Suit;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\WithoutErrorHandler;
 use PHPUnit\Framework\TestCase;
 use stdClass;
+use const E_WARNING;
+use const PHP_VERSION;
+use function restore_error_handler;
+use function set_error_handler;
+use function version_compare;
 
 #[CoversClass(ToInt::class)]
 class ToIntTest extends TestCase
@@ -83,7 +89,6 @@ class ToIntTest extends TestCase
       ['5E3', 5000],
       ['1e10', 10_000_000_000],
       ['0x1A', 0],
-      [420000000000000000000, -4275113695319687168], // big value is stored 4.2E+20, hence it's considered double.
       ['420000000000000000000', 9223372036854775807],
       ['0b10011', 0], // no binary support
       [[], 0],
@@ -112,7 +117,6 @@ class ToIntTest extends TestCase
       [8.1, 2, 8],
       [-80.1, 2, -80],
       [-80.1, 2, -80],
-      [420000000000000000000, 2, -4275113695319687168], // big value is stored 4.2E+20, hence it's considered double.
       [[], 2, 0],
       [['foo'], 2, 1],
       // Base only works with strings
@@ -139,6 +143,46 @@ class ToIntTest extends TestCase
       ['0x1a', 0, 26],
       ['0x1A', 0, 26],
       ['420000000000000000000', 0, 9223372036854775807],
+    ];
+  }
+
+  /**
+   * Floats out of int range are not representable as int.
+   *
+   * Since PHP 8.5 casting them triggers a warning, previous versions cast silently.
+   * In both cases the result is platform dependent (undefined behavior).
+   */
+  #[DataProvider('filterNonRepresentableFloatProvider')]
+  #[WithoutErrorHandler]
+  public function testFilterNonRepresentableFloat(float $value, int $base, int $expected): void
+  {
+    $warnings = [];
+    set_error_handler(static function (int $errno, string $errstr) use (&$warnings): bool {
+      $warnings[] = $errstr;
+
+      return true;
+    }, E_WARNING);
+
+    try {
+      $result = (new ToInt($base))->filter($value);
+    } finally {
+      restore_error_handler();
+    }
+
+    $this->assertSame($expected, $result);
+    if (version_compare(PHP_VERSION, '8.5.0', '>=')) {
+      $this->assertSame(['The float 4.2E+20 is not representable as an int, cast occurred'], $warnings);
+    } else {
+      $this->assertSame([], $warnings);
+    }
+  }
+
+  public static function filterNonRepresentableFloatProvider(): array
+  {
+    // Big value is stored as 4.2E+20, hence it's considered float.
+    return [
+      'default base' => [420000000000000000000, 10, -4275113695319687168],
+      'base 2'       => [420000000000000000000, 2, -4275113695319687168],
     ];
   }
 
