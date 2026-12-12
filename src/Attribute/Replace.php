@@ -11,6 +11,9 @@ use function preg_quote;
 use function preg_replace;
 use function sprintf;
 
+/**
+ * @link https://jawira.github.io/sanitizer/Strings/Replace.html
+ */
 #[Attribute(Attribute::IS_REPEATABLE | Attribute::TARGET_PROPERTY)]
 class Replace implements CleanerInterface
 {

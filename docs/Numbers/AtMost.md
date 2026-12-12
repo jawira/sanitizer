@@ -11,7 +11,7 @@ use Jawira\Sanitizer\Attribute as Filter;
 
 class Exam {
   #[Filter\AtMost(number: 100)]
-  public string $grade;
+  public int $grade;
 }
 ```
 

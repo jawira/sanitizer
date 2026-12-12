@@ -20,7 +20,11 @@ class User {
 
 <dl>
 <dt><em>string</em> <code>characters</code> (optional):</dt>
-<dd>Set of characters you want to remove, default value is "<code> \t\n\r\0\x0B</code>".</dd>
+<dd>
+Set of characters you want to remove, default value is "<code> \t\n\r\0\x0B</code>".<br>
+Like PHP's <code>trim</code> function, characters are compared byte by byte,
+only use single-byte (ascii) characters.
+</dd>
 <dt><em>Side</em> <code>side</code> (optional):</dt>
 <dd>
 Use enum <code>\Jawira\Sanitizer\Enums\Side</code> to specify trim behaviour.<br>
@@ -57,9 +61,10 @@ Remove spaces at the end of the string:
 
 ```php
 use Jawira\Sanitizer\Attribute as Filter;
-use \Jawira\Sanitizer\Enums\Side;
+use Jawira\Sanitizer\Enums\Side;
+
 class User {
-    #[Filter\Trim(Side::Right)]
+    #[Filter\Trim(side: Side::Right)]
     public string $name;
 }
 ```
@@ -76,10 +81,10 @@ Remove plus and minus signs at the beginning of the string:
 
 ```php
 use Jawira\Sanitizer\Attribute as Filter;
-use \Jawira\Sanitizer\Enums\Side;
+use Jawira\Sanitizer\Enums\Side;
 
 class User {
-    #[Filter\Trim(Side::Left, characters: '+-')]
+    #[Filter\Trim(characters: '+-', side: Side::Left)]
     public string $name;
 }
 ```

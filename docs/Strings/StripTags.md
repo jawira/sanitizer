@@ -18,7 +18,7 @@ class Article {
 ## Parameters
 
 <dl>
-<dt><em>type</em> <code>array</code> (optional):</dt>
+<dt><em>array</em> <code>allowedTags</code> (optional):</dt>
 <dd>
 Array of allowed tags.<br>
 Default value is empty array.

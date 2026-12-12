@@ -9,6 +9,9 @@ use function is_float;
 use function is_int;
 use function min;
 
+/**
+ * @link https://jawira.github.io/sanitizer/Numbers/AtMost.html
+ */
 #[Attribute(Attribute::IS_REPEATABLE | Attribute::TARGET_PROPERTY)]
 class AtMost implements CleanerInterface
 {

@@ -11,6 +11,9 @@ use function ltrim;
 use function rtrim;
 use function trim;
 
+/**
+ * @link https://jawira.github.io/sanitizer/Strings/Trim.html
+ */
 #[Attribute(Attribute::IS_REPEATABLE | Attribute::TARGET_PROPERTY)]
 class Trim implements CleanerInterface
 {

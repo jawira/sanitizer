@@ -11,6 +11,9 @@ use function is_string;
 use function mb_strcut;
 use function mb_substr;
 
+/**
+ * @link https://jawira.github.io/sanitizer/Strings/MaxLength.html
+ */
 #[Attribute(Attribute::IS_REPEATABLE | Attribute::TARGET_PROPERTY)]
 class MaxLength implements CleanerInterface
 {

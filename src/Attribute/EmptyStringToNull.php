@@ -5,6 +5,9 @@ namespace Jawira\Sanitizer\Attribute;
 use Attribute;
 use Override;
 
+/**
+ * @link https://jawira.github.io/sanitizer/Cast/EmptyStringToNull.html
+ */
 #[Attribute(Attribute::IS_REPEATABLE | Attribute::TARGET_PROPERTY)]
 class EmptyStringToNull implements CleanerInterface
 {
