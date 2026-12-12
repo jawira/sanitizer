@@ -217,10 +217,6 @@ class PadTest extends TestCase
     $this->assertStringContainsString(normalizer_normalize($value), $result);
   }
 
-  /**
-   * symfony/string normalizes strings to NFC, so decomposed input is changed
-   * even when no padding is added.
-   */
   #[DataProvider('normalizationProvider')]
   public function testValueIsNormalizedToNfc(int $length, string $value, string $expected): void
   {
