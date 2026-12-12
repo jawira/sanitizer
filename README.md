@@ -9,8 +9,9 @@
 
 This library is useful in two cases:
 
-1. **User input** (web forms), to fix harmless issues like trailing whitespace
-   before validation.
+1. **User input** (web forms), to fix harmless issues before validation, like
+   trailing whitespace or letter case in an email. Users are not bothered with
+   errors for trivial mistakes.
 2. **Automated imports** (APIs, CSV files, database synchronization), where
    nobody is there to fix invalid values and a single malformed value could
    stop the whole execution. Sanitizers fix many of these values automatically,
@@ -81,7 +82,7 @@ composer require jawira/sanitizer
 
 ## Security
 
-> **Warning**<br>
+> [!WARNING]
 > Sanitization is not a replacement for a proper data validation mechanism and
 > database constraints.
 

@@ -10,6 +10,13 @@ replacing. This means that accented characters match regardless of how they
 are encoded, for example a precomposed "é" (`\u{E9}`) matches a decomposed
 "é" (`e\u{301}`). As a side effect, the resulting string is always in NFC form.
 
+!!! warning
+
+    The replacement string must not contain the search string, otherwise
+    Replace is not idempotent: every time the value is sanitized, it changes
+    again. For example, `Replace('a', 'aa')` turns `"a"` into `"aa"`, then
+    `"aaaa"`, then `"aaaaaaaa"`...
+
 ## Basic usage
 
 ```php

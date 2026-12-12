@@ -85,6 +85,65 @@ class Example {
 }
 ```
 
+## Sanitizers are idempotent
+
+Every sanitizer **must be idempotent**: applying it once or many times gives
+the same result. In other words, sanitizing a value that has already been
+sanitized never changes it again.
+
+For example, [Trim](Strings/Trim.md) turns `"  Bob  "` into `"Bob"`, and
+trimming `"Bob"` again still gives `"Bob"`:
+
+```text
+"  Bob  " → "Bob" → "Bob" → "Bob"...
+```
+
+This makes sanitization safe to repeat: you can call `Sanitizer::sanitize` on
+an object that was already cleaned, re-run an interrupted import, or sanitize
+the same data at different layers of your application, without corrupting
+values.
+
+The same applies to a whole object, for example with the following class:
+
+```php
+use Jawira\Sanitizer\Attribute as Filter;
+
+class Customer {
+    #[Filter\Trim]
+    #[Filter\Title]
+    public string $name;
+
+    #[Filter\Digits]
+    public string $phone;
+
+    #[Filter\AtLeast(0)]
+    #[Filter\AtMost(120)]
+    public int $age;
+}
+```
+
+Sanitizing the object a second time leaves every value untouched:
+
+| Property | Original value        | 1st sanitization | 2nd sanitization |
+|----------|-----------------------|------------------|------------------|
+| `name`   | `"  jOHN doe "`       | `"John Doe"`     | `"John Doe"`     |
+| `phone`  | `"+1 (555) 123-4567"` | `"15551234567"`  | `"15551234567"`  |
+| `age`    | `999`                 | `120`            | `120`            |
+
+```php
+$sanitizer->sanitize($customer); // Values are cleaned
+$sanitizer->sanitize($customer); // Nothing changes
+```
+
+!!! note
+
+    [Replace](Strings/Replace.md) is idempotent only if the replacement string
+    does not contain the search string. For example `Replace('a', 'aa')` turns
+    `"a"` into `"aa"`, then into `"aaaa"`... Avoid this kind of configuration.
+
+If you write your own sanitizer by implementing `CleanerInterface`, make sure it
+is idempotent too.
+
 ## Sanitization vs validation
 
 Sanitization and validation are complementary, not interchangeable:
@@ -101,9 +160,10 @@ as much as it can. For example, [Digits](Numeric-strings/Digits.md) turns
 `"Hello"` into an empty string `""`, which may still be invalid for your
 application.
 
-> **Warning**<br>
-> Sanitization is not a replacement for a proper data validation mechanism and
-> database constraints.
+!!! warning
+
+    Sanitization is not a replacement for a proper data validation mechanism
+    and database constraints.
 
 Sanitizers make data _cleaner_, not _correct_: a trimmed and lowercased string
 is not necessarily a valid email address, and a number forced between 0 and

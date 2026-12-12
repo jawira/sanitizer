@@ -1,5 +1,6 @@
 site_name: !ENV [ SITE_NAME, 'jawira/sanitize' ]
-theme: readthedocs
+theme:
+  name: material
 copyright: © 2023-2026 Jawira Portugal
 site_author: Jawira Portugal
 strict: true
@@ -7,3 +8,8 @@ use_directory_urls: false
 site_dir: public
 repo_url: https://github.com/jawira/sanitizer
 edit_uri: edit/main/docs/
+markdown_extensions:
+  - admonition
+  - pymdownx.highlight:
+      use_pygments: true
+  - pymdownx.superfences
