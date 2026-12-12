@@ -8,6 +8,7 @@ use Jawira\Sanitizer\Attribute\Pad;
 use Jawira\Sanitizer\Attribute\Trim;
 use Jawira\Sanitizer\Attribute\Uppercase;
 use Jawira\Sanitizer\Sanitizer;
+use Jawira\Sanitizer\Toolbox\Comparison;
 use Jawira\Sanitizer\Toolbox\Unicode;
 use Jawira\SanitizerTests\Dummies\Currency;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -21,6 +22,7 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(Sanitizer::class)]
 #[CoversClass(Trim::class)]
 #[CoversClass(Uppercase::class)]
+#[UsesClass(Comparison::class)]
 #[UsesClass(Unicode::class)]
 class CurrencyTest extends TestCase
 {
