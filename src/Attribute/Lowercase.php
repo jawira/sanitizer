@@ -3,6 +3,7 @@
 namespace Jawira\Sanitizer\Attribute;
 
 use Attribute;
+use Override;
 use function assert;
 use function is_string;
 use function mb_strtolower;
@@ -13,6 +14,7 @@ class Lowercase implements CleanerInterface
   /**
    * `mb_strtolower` function only accepts strings.
    */
+  #[Override]
   public function precondition(mixed $value): bool
   {
     return is_string($value);
@@ -21,6 +23,7 @@ class Lowercase implements CleanerInterface
   /**
    * Apply `mb_strtolower function.
    */
+  #[Override]
   public function filter(mixed $value): string
   {
     assert(is_string($value));

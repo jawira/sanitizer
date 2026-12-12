@@ -3,6 +3,7 @@
 namespace Jawira\Sanitizer\Attribute;
 
 use Attribute;
+use Override;
 use function assert;
 use function is_string;
 use function strip_tags;
@@ -16,11 +17,13 @@ class StripTags implements CleanerInterface
   ) {
   }
 
+  #[Override]
   public function precondition(mixed $value): bool
   {
     return is_string($value);
   }
 
+  #[Override]
   public function filter(mixed $value): string
   {
     assert(is_string($value));

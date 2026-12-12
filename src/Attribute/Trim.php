@@ -4,6 +4,7 @@ namespace Jawira\Sanitizer\Attribute;
 
 use Attribute;
 use Jawira\Sanitizer\Enums\Side;
+use Override;
 use function assert;
 use function is_string;
 use function ltrim;
@@ -21,6 +22,7 @@ class Trim implements CleanerInterface
   /**
    * `trim` function only accepts strings.
    */
+  #[Override]
   public function precondition(mixed $value): bool
   {
     return is_string($value);
@@ -29,6 +31,7 @@ class Trim implements CleanerInterface
   /**
    * Apply `trim` function.
    */
+  #[Override]
   public function filter(mixed $value): string
   {
     assert(is_string($value));

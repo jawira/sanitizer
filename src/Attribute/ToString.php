@@ -3,6 +3,7 @@
 namespace Jawira\Sanitizer\Attribute;
 
 use Attribute;
+use Override;
 use Stringable;
 use function assert;
 use function is_null;
@@ -13,6 +14,7 @@ use function strval;
 #[Attribute(Attribute::IS_REPEATABLE | Attribute::TARGET_PROPERTY)]
 class ToString implements CleanerInterface
 {
+  #[Override]
   public function precondition(mixed $value): bool
   {
     if (is_string($value)) {
@@ -22,6 +24,7 @@ class ToString implements CleanerInterface
     return is_null($value) || is_scalar($value) || ($value instanceof Stringable);
   }
 
+  #[Override]
   public function filter(mixed $value): string
   {
     assert(is_null($value) || is_scalar($value) || ($value instanceof Stringable));
