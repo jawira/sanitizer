@@ -30,6 +30,12 @@ echo $user->name; // 'Bob'
 
 Interface `SanitizerInterface` is also available.
 
+## Install
+
+```console
+composer require jawira/sanitizer
+```
+
 ## List of available sanitizers
 
 ### Cast sanitizers
@@ -38,7 +44,7 @@ Interface `SanitizerInterface` is also available.
 |------------------------------------------------|-----------------------------------------------|----------------------------------------|
 | [EmptyStringToNull](Cast/EmptyStringToNull.md) | _string_                                      | Set _null_ if value is empty _string_. |
 | [ToInt](Cast/ToInt.md)                         | _null_, _bool_, _float_,<br>_string_, _array_ | Cast value to _integer_.               |
-| [ToString](Cast/ToString.md)                   | _null_, _bool_, _int_,<br>_float_, _array_    | Cast value to _string_.                |
+| [ToString](Cast/ToString.md)                   | _null_, _bool_, _int_,<br>_float_, _Stringable_ | Cast value to _string_.                |
 
 ### Letter case sanitizers
 
@@ -48,7 +54,7 @@ Interface `SanitizerInterface` is also available.
 | [Title](Letter-case/Title.md)         | _string_   | Converts the first letter of each word to uppercase and leaves the others as lowercase. |
 | [Uppercase](Letter-case/Uppercase.md) | _string_   | Make a _string_ uppercase.                                                              |
 
-### Numbers  sanitizers
+### Numbers sanitizers
 
 | Sanitizer                       | Works with     | Description                                 |
 |---------------------------------|----------------|---------------------------------------------|

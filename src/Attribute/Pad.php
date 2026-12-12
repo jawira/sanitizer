@@ -14,6 +14,9 @@ use function is_int;
 use function is_string;
 use function str_repeat;
 
+/**
+ * @link https://jawira.github.io/sanitizer/Strings/Pad.html
+ */
 #[Attribute(Attribute::IS_REPEATABLE | Attribute::TARGET_PROPERTY)]
 class Pad implements CleanerInterface
 {

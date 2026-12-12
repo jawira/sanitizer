@@ -8,6 +8,9 @@ use function assert;
 use function is_string;
 use function strip_tags;
 
+/**
+ * @link https://jawira.github.io/sanitizer/Strings/StripTags.html
+ */
 #[Attribute(Attribute::IS_REPEATABLE | Attribute::TARGET_PROPERTY)]
 class StripTags implements CleanerInterface
 {

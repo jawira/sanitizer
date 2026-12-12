@@ -9,6 +9,9 @@ use function assert;
 use function is_string;
 use function mb_convert_case;
 
+/**
+ * @link https://jawira.github.io/sanitizer/Letter-case/Title.html
+ */
 #[Attribute(Attribute::IS_REPEATABLE | Attribute::TARGET_PROPERTY)]
 class Title implements CleanerInterface
 {

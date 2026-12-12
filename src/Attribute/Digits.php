@@ -8,6 +8,9 @@ use Override;
 use function is_string;
 use function preg_replace;
 
+/**
+ * @link https://jawira.github.io/sanitizer/Numeric-strings/Digits.html
+ */
 #[Attribute(Attribute::IS_REPEATABLE | Attribute::TARGET_PROPERTY)]
 class Digits implements CleanerInterface
 {

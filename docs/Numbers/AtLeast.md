@@ -43,7 +43,7 @@ class Post {
 ```php
 0 → 0
 10 → 10
--5 → 5
+-5 → 0
 ```
 
 Value must be greater or equal than _-273.15_.
@@ -57,7 +57,7 @@ class Chemical {
 }
 ```
 
-```phpl
+```php
 53  → 53
 -100.50 → -100.50
 -3000 → -273.15

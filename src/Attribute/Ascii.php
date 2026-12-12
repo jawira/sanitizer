@@ -11,6 +11,9 @@ use function assert;
 use function filter_var;
 use function is_string;
 
+/**
+ * @link https://jawira.github.io/sanitizer/Strings/Ascii.html
+ */
 #[Attribute(Attribute::IS_REPEATABLE | Attribute::TARGET_PROPERTY)]
 class Ascii implements CleanerInterface
 {

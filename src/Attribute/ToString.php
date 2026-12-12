@@ -11,6 +11,9 @@ use function is_scalar;
 use function is_string;
 use function strval;
 
+/**
+ * @link https://jawira.github.io/sanitizer/Cast/ToString.html
+ */
 #[Attribute(Attribute::IS_REPEATABLE | Attribute::TARGET_PROPERTY)]
 class ToString implements CleanerInterface
 {

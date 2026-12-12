@@ -12,6 +12,7 @@ use function is_scalar;
 
 /**
  * @see https://www.php.net/manual/en/language.types.integer.php#language.types.integer.casting
+ * @link https://jawira.github.io/sanitizer/Cast/ToInt.html
  */
 #[Attribute(Attribute::IS_REPEATABLE | Attribute::TARGET_PROPERTY)]
 class ToInt implements CleanerInterface

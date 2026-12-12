@@ -9,6 +9,9 @@ use function is_float;
 use function is_int;
 use function max;
 
+/**
+ * @link https://jawira.github.io/sanitizer/Numbers/AtLeast.html
+ */
 #[Attribute(Attribute::IS_REPEATABLE | Attribute::TARGET_PROPERTY)]
 class AtLeast implements CleanerInterface
 {

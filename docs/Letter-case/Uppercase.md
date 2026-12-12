@@ -21,7 +21,7 @@ No parameters.
 
 ## Examples
 
-Convert string to lowercase letters.
+Convert string to uppercase letters.
 
 ```php
 use Jawira\Sanitizer\Attribute as Filter;

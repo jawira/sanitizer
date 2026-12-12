@@ -3,6 +3,7 @@ name: Publish documentation
 on:
   release:
     types: [ published ]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -10,11 +11,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
 
-      - name: Checkout main
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Deploy docs
         uses: mhausenblas/mkdocs-deploy-gh-pages@master
         env:
-          SITE_NAME: "jawira/sanitizer ${{ github.event.release.tag_name }}"
+          SITE_NAME: "jawira/sanitizer ${{ github.event.release.tag_name || github.ref_name }}"
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
