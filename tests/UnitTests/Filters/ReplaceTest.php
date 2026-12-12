@@ -3,12 +3,17 @@
 namespace Jawira\SanitizerTests\UnitTests\Filters;
 
 use Jawira\Sanitizer\Attribute\Replace;
+use Jawira\Sanitizer\Exceptions\FilterException;
+use Jawira\Sanitizer\Toolbox\Unicode;
 use Jawira\SanitizerTests\Dummies\Label;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
+use function normalizer_is_normalized;
 
 #[CoversClass(Replace::class)]
+#[UsesClass(Unicode::class)]
 class ReplaceTest extends TestCase
 {
   #[DataProvider('checkProvider')]
@@ -230,5 +235,36 @@ class ReplaceTest extends TestCase
       'search equals value' => ['all', '', true, 'all', ''],
       'replace with same' => ['a', 'a', true, 'banana', 'banana'],
     ];
+  }
+
+  /**
+   * Value, search and replace are normalized to NFC, so precomposed and
+   * decomposed forms of the same character match each other.
+   */
+  #[DataProvider('normalizationProvider')]
+  public function testNormalization(string $search, string $replace, bool $caseSensitive, string $value, string $expected): void
+  {
+    $result = (new Replace($search, $replace, $caseSensitive))->filter($value);
+
+    $this->assertSame($expected, $result);
+    $this->assertTrue(normalizer_is_normalized($result));
+  }
+
+  public static function normalizationProvider(): array
+  {
+    return [
+      'nfc search, nfd value'           => ["\u{E9}", 'E', true, "cafe\u{301}", 'cafE'],
+      'nfd search, nfc value'           => ["e\u{301}", 'E', true, "caf\u{E9}", 'cafE'],
+      'nfd replace becomes nfc'         => ['e', "e\u{301}", true, 'cafe', "caf\u{E9}"],
+      'no match, nfd value becomes nfc' => ['x', 'y', true, "cafe\u{301}", "caf\u{E9}"],
+      'case insensitive across forms'   => ["\u{E9}", 'x', false, "CAFE\u{301}", 'CAFx'],
+      'hangul jamo'                     => ["\u{AC00}", 'x', true, "\u{1100}\u{1161}", 'x'],
+    ];
+  }
+
+  public function testInvalidUtf8ValueThrows(): void
+  {
+    $this->expectException(FilterException::class);
+    (new Replace('a', 'b'))->filter("\xff");
   }
 }
