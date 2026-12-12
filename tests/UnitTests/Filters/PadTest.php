@@ -5,14 +5,17 @@ namespace Jawira\SanitizerTests\UnitTests\Filters;
 use Jawira\Sanitizer\Attribute\Pad;
 use Jawira\Sanitizer\Enums\Side;
 use Jawira\Sanitizer\Exceptions\FilterException;
+use Jawira\Sanitizer\Toolbox\Unicode;
 use Jawira\SanitizerTests\Dummies\Label;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use function normalizer_is_normalized;
 use function normalizer_normalize;
 
 #[CoversClass(Pad::class)]
+#[UsesClass(Unicode::class)]
 class PadTest extends TestCase
 {
   #[DataProvider('checkProvider')]
@@ -217,10 +220,6 @@ class PadTest extends TestCase
     $this->assertStringContainsString(normalizer_normalize($value), $result);
   }
 
-  /**
-   * symfony/string normalizes strings to NFC, so decomposed input is changed
-   * even when no padding is added.
-   */
   #[DataProvider('normalizationProvider')]
   public function testValueIsNormalizedToNfc(int $length, string $value, string $expected): void
   {
