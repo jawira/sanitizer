@@ -19,7 +19,7 @@
   "homepage": "https://github.com/jawira/sanitizer",
   "require": {
     "php": "^8.2",
-    "symfony/string": "^5.1 || ^6.0 || ^7.0"
+    "symfony/string": "^6.0 || ^7.0"
   },
   "suggest": {
     "ext-filter": "Some filters require filter extension to fork properly.",
@@ -39,7 +39,7 @@
   },
   "autoload-dev": {
     "psr-4": {
-      "Dummies\\": "tests/Dummies"
+      "Jawira\\SanitizerTests\\": "tests/"
     }
   },
   "config": {

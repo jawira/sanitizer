@@ -1,8 +1,10 @@
-<?php
+<?php declare(strict_types=1);
 
-namespace UnitTests\Filters;
+namespace Jawira\SanitizerTests\UnitTests\Filters;
 
 use Jawira\Sanitizer\Attribute\AtLeast;
+use Jawira\SanitizerTests\Dummies\Label;
+use Jawira\SanitizerTests\Dummies\Suit;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -27,8 +29,8 @@ class AtLeastTest extends TestCase
       [0, false],
       [1.1, false],
       ['', false],
-      ["10e13", false],
-      ["false", false],
+      ['10e13', false],
+      ['false', false],
       ['Test', false],
       ["\t", false],
       [null, false],
@@ -65,7 +67,7 @@ class AtLeastTest extends TestCase
     ];
   }
 
- #[DataProvider('filterWithNumberProvider')]
+  #[DataProvider('filterWithNumberProvider')]
   public function testFilterWithNumber($value = -5, $number = 0, $expected = 0)
   {
     $filter = new AtLeast($number);
@@ -94,5 +96,102 @@ class AtLeastTest extends TestCase
       [10, 10, 10],
       [+1.5, 2, 2],
     ];
+  }
+
+  #[DataProvider('preconditionProvider')]
+  public function testPrecondition(int|float $minimum, mixed $value, bool $expected): void
+  {
+    $this->assertSame($expected, (new AtLeast($minimum))->precondition($value));
+  }
+
+  public static function preconditionProvider(): array
+  {
+    return [
+      'just below'                 => [10, 9, true],
+      'equal'                      => [10, 10, false],
+      'just above'                 => [10, 11, false],
+      'float just below'           => [10, 9.999, true],
+      'float equal to int'         => [10, 10.0, false],
+      'float minimum, int below'   => [1.5, 1, true],
+      'float minimum, int above'   => [1.5, 2, false],
+      'negative minimum, below'    => [-10, -11, true],
+      'negative minimum, above'    => [-10, -9, false],
+      'negative zero vs zero'      => [0, -0.0, false],
+      'negative infinity'          => [0, -INF, true],
+      'infinity'                   => [0, INF, false],
+      'nan is never below'         => [0, NAN, false],
+      'int min'                    => [0, PHP_INT_MIN, true],
+      'int max minimum'            => [PHP_INT_MAX, PHP_INT_MAX - 1, true],
+      'numeric string ignored'     => [10, '5', false],
+      'float string ignored'       => [10, '5.5', false],
+      'null ignored'               => [10, null, false],
+      'false ignored'              => [10, false, false],
+      'true ignored'               => [10, true, false],
+      'stringable ignored'         => [10, new Label('5'), false],
+      'enum ignored'               => [10, Suit::Hearts, false],
+      'array ignored'              => [10, [5], false],
+      'default minimum, negative'  => [0, -1, true],
+      'default minimum, positive'  => [0, 1, false],
+    ];
+  }
+
+  public function testDefaultMinimumIsZero(): void
+  {
+    $filter = new AtLeast();
+
+    $this->assertTrue($filter->precondition(-1));
+    $this->assertFalse($filter->precondition(0));
+    $this->assertSame(0, $filter->filter(-1));
+  }
+
+  #[DataProvider('filterEdgeCasesProvider')]
+  public function testFilterEdgeCases(int|float $minimum, int|float $value, int|float $expected): void
+  {
+    $this->assertSame($expected, (new AtLeast($minimum))->filter($value));
+  }
+
+  public static function filterEdgeCasesProvider(): array
+  {
+    return [
+      'raise int'                 => [10, 5, 10],
+      'raise negative'            => [10, -5, 10],
+      'keep above'                => [10, 15, 15],
+      'keep equal'                => [10, 10, 10],
+      'raise float to float'      => [1.5, 1.2, 1.5],
+      'raise int to float min'    => [1.5, 1, 1.5],
+      'raise float to int min'    => [10, 5.5, 10],
+      'keep float above'          => [10, 10.5, 10.5],
+      'negative minimum'          => [-10, -20, -10],
+      'negative minimum, above'   => [-10, -5, -5],
+      'negative infinity'         => [0, -INF, 0],
+      'int min'                   => [0, PHP_INT_MIN, 0],
+      'int max minimum'           => [PHP_INT_MAX, 0, PHP_INT_MAX],
+      'tiny float minimum'        => [PHP_FLOAT_EPSILON, 0.0, PHP_FLOAT_EPSILON],
+      'scientific minimum'        => [1e3, 999, 1e3],
+      'percentage lower bound'    => [0, -0.01, 0],
+      'age lower bound'           => [18, 17, 18],
+    ];
+  }
+
+  #[DataProvider('resultProvider')]
+  public function testResultNeverBelowMinimum(int|float $minimum, int|float $value): void
+  {
+    $filter = new AtLeast($minimum);
+    $result = $filter->precondition($value) ? $filter->filter($value) : $value;
+
+    $this->assertGreaterThanOrEqual($minimum, $result);
+    $this->assertFalse($filter->precondition($result), 'Precondition must be false after filtering.');
+  }
+
+  public static function resultProvider(): array
+  {
+    $data = [];
+    foreach ([-100, -1.5, 0, 0.5, 7, 1e6] as $minimum) {
+      foreach ([-1e9, -50, -1, -0.5, 0, 0.5, 1, 7, 50, 1e9] as $value) {
+        $data["min $minimum, value $value"] = [$minimum, $value];
+      }
+    }
+
+    return $data;
   }
 }

@@ -3,6 +3,7 @@
 $finder = (new PhpCsFixer\Finder())
   ->in([
     __DIR__ . DIRECTORY_SEPARATOR . 'src',
+    __DIR__ . DIRECTORY_SEPARATOR . 'tests',
   ]);
 
 return (new PhpCsFixer\Config())
