@@ -2,6 +2,7 @@
 
 namespace Jawira\Sanitizer;
 
+use Override;
 use ReflectionAttribute;
 use ReflectionClass;
 use ReflectionProperty;
@@ -13,6 +14,7 @@ use function assert;
  */
 class Sanitizer implements SanitizerInterface
 {
+  #[Override]
   public function sanitize(object $object): void
   {
     $reflectionClass = new ReflectionClass($object);

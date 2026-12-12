@@ -1,11 +1,11 @@
 name: Quality Assurance
 on: [ pull_request ]
+
 jobs:
   QA:
     strategy:
       matrix:
-        php: [ '8.1', '8.2', '8.3' ]
-        dependencies: [ highest, lowest ]
+        php: [ '8.2', '8.3', '8.4', '8.5' ]
 
     runs-on: ubuntu-latest
     steps:
@@ -16,14 +16,25 @@ jobs:
           php-version: ${{ matrix.php }}
           extensions: mbstring, intl
           coverage: xdebug
-          tools: phing:v3.0.0
+          tools: phing:v3
 
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - uses: "ramsey/composer-install@v3"
-        with:
-          dependency-versions: "${{ matrix.dependencies }}"
+      - name: Build project
+        run: phing composer:install
 
-      - name: Quality assurance
-        run: phing qa
+      - name: PHP lint
+        run: phing php:lint
+
+      - name: Validate composer
+        run: phing composer:validate
+
+      - name: Code style check
+        run: phing cs:check
+
+      - name: Psalm check
+        run: phing psalm:check
+
+      - name: PHPUnit tests
+        run: phing phpunit:check

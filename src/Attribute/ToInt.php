@@ -3,6 +3,7 @@
 namespace Jawira\Sanitizer\Attribute;
 
 use Attribute;
+use Override;
 use function intval;
 use function is_array;
 use function is_int;
@@ -30,6 +31,7 @@ class ToInt implements CleanerInterface
    *
    * Object are not accepted because `intval` will print a warning.
    */
+  #[Override]
   public function precondition(mixed $value): bool
   {
     if (is_int($value)) {
@@ -39,6 +41,7 @@ class ToInt implements CleanerInterface
     return is_null($value) || is_scalar($value) || is_array($value);
   }
 
+  #[Override]
   public function filter(mixed $value): int
   {
     return intval($value, $this->base);

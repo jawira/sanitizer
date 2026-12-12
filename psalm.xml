@@ -17,6 +17,13 @@
   <forbiddenFunctions>
     <function name="dd"/>
     <function name="dump"/>
+    <function name="var_dump"/>
+    <function name="die"/>
+    <function name="exit"/>
   </forbiddenFunctions>
+
+  <issueHandlers>
+    <ClassMustBeFinal errorLevel="suppress"/>
+  </issueHandlers>
 
 </psalm>

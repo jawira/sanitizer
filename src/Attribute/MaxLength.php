@@ -8,6 +8,7 @@ namespace Jawira\Sanitizer\Attribute;
 use Attribute;
 use Jawira\Sanitizer\Enums\LengthMode;
 use Jawira\Sanitizer\Exceptions\FilterException;
+use Override;
 use function grapheme_substr;
 use function is_string;
 use function mb_strcut;
@@ -21,15 +22,16 @@ class MaxLength implements CleanerInterface
   {
   }
 
+  #[Override]
   public function precondition(mixed $value): bool
   {
     return is_string($value);
   }
 
+  #[Override]
   public function filter(mixed $value): mixed
   {
-    is_string($value) ?: throw new FilterException('MaxLength value must be string.');
-    assert(is_string($value)); // Tell Psalm $value is string
+    is_string($value) or throw new FilterException('MaxLength value must be string.');
 
     $start = 0;
     $length = $this->length;
@@ -49,22 +51,25 @@ class MaxLength implements CleanerInterface
 
   private function lengthInBytes(string $value, int $start, ?int $length): string
   {
-    function_exists('mb_strcut') ?: throw new FilterException('mb_strcut function required, install mbstring extension.');
+    function_exists('mb_strcut') or throw new FilterException('mb_strcut function required, install mbstring extension.');
 
     return mb_strcut($value, $start, $length);
   }
 
   private function lengthInCharacters(string $value, int $start, ?int $length): string
   {
-    function_exists('mb_substr') ?: throw new FilterException('mb_substr function required, install mbstring extension.');
+    function_exists('mb_substr') or throw new FilterException('mb_substr function required, install mbstring extension.');
 
     return mb_substr($value, $start, $length);
   }
 
   private function lengthInGraphemes(string $value, int $start, ?int $length): string
   {
-    function_exists('grapheme_substr') ?: throw new FilterException('grapheme_substr function required, install intl extension.');
+    function_exists('grapheme_substr') or throw new FilterException('grapheme_substr function required, install intl extension.');
 
-    return grapheme_substr($value, $start, $length);
+    $result = grapheme_substr($value, $start, $length);
+    is_string($result) or throw new FilterException('String must be returned.'); // Make psalm happy.
+
+    return $result;
   }
 }
