@@ -1,7 +1,4 @@
-<?php
-/** @noinspection PhpComposerExtensionStubsInspection */
-declare(strict_types=1);
-
+<?php declare(strict_types=1);
 
 namespace Jawira\Sanitizer\Attribute;
 
@@ -51,22 +48,16 @@ class MaxLength implements CleanerInterface
 
   private function lengthInBytes(string $value, int $start, ?int $length): string
   {
-    function_exists('mb_strcut') or throw new FilterException('mb_strcut function required, install mbstring extension.');
-
     return mb_strcut($value, $start, $length);
   }
 
   private function lengthInCharacters(string $value, int $start, ?int $length): string
   {
-    function_exists('mb_substr') or throw new FilterException('mb_substr function required, install mbstring extension.');
-
     return mb_substr($value, $start, $length);
   }
 
   private function lengthInGraphemes(string $value, int $start, ?int $length): string
   {
-    function_exists('grapheme_substr') or throw new FilterException('grapheme_substr function required, install intl extension.');
-
     $result = grapheme_substr($value, $start, $length);
     is_string($result) or throw new FilterException('String must be returned.'); // Make psalm happy.
 
