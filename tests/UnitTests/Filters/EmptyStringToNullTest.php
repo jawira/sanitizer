@@ -1,8 +1,10 @@
-<?php
+<?php declare(strict_types=1);
 
-namespace UnitTests\Filters;
+namespace Jawira\SanitizerTests\UnitTests\Filters;
 
 use Jawira\Sanitizer\Attribute\EmptyStringToNull;
+use Jawira\SanitizerTests\Dummies\Label;
+use Jawira\SanitizerTests\Dummies\Suit;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -59,5 +61,52 @@ class EmptyStringToNullTest extends TestCase
       ['-1', '-1'],
       ['Hello world', 'Hello world'],
     ];
+  }
+
+
+  #[DataProvider('notEmptyProvider')]
+  public function testPreconditionIsFalseForEverythingButEmptyString(mixed $value): void
+  {
+    $this->assertFalse((new EmptyStringToNull())->precondition($value));
+  }
+
+  #[DataProvider('notEmptyProvider')]
+  public function testFilterKeepsNonEmptyValues(mixed $value): void
+  {
+    $this->assertSame($value, (new EmptyStringToNull())->filter($value));
+  }
+
+  public static function notEmptyProvider(): array
+  {
+    return [
+      'space'              => [' '],
+      'tab'                => ["\t"],
+      'newline'            => ["\n"],
+      'null byte'          => ["\0"],
+      'no-break space'     => ["\u{00A0}"],
+      'zero width space'   => ["\u{200B}"],
+      'bom'                => ["\u{FEFF}"],
+      'zero string'        => ['0'],
+      'false string'       => ['false'],
+      'null string'        => ['null'],
+      'quotes'             => ['""'],
+      'zero'               => [0],
+      'zero float'         => [0.0],
+      'false'              => [false],
+      'null'               => [null],
+      'empty array'        => [[]],
+      'array of empty'     => [['']],
+      'empty stringable'   => [new Label('')],
+      'enum'               => [Suit::Hearts],
+    ];
+  }
+
+  public function testEmptyStringBecomesNull(): void
+  {
+    $filter = new EmptyStringToNull();
+
+    $this->assertTrue($filter->precondition(''));
+    $this->assertNull($filter->filter(''));
+    $this->assertFalse($filter->precondition(null));
   }
 }

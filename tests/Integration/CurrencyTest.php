@@ -1,14 +1,14 @@
-<?php
+<?php declare(strict_types=1);
 
-namespace Integration;
+namespace Jawira\SanitizerTests\Integration;
 
-use Dummies\Currency;
 use Jawira\Sanitizer\Attribute\AtLeast;
 use Jawira\Sanitizer\Attribute\Digits;
 use Jawira\Sanitizer\Attribute\Pad;
 use Jawira\Sanitizer\Attribute\Trim;
 use Jawira\Sanitizer\Attribute\Uppercase;
 use Jawira\Sanitizer\Sanitizer;
+use Jawira\SanitizerTests\Dummies\Currency;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;

@@ -1,9 +1,9 @@
-<?php
+<?php declare(strict_types=1);
 
-namespace Dummies;
+namespace Jawira\SanitizerTests\Dummies;
 
-use Jawira\Sanitizer\Enums\Side;
 use Jawira\Sanitizer\Attribute as Filter;
+use Jawira\Sanitizer\Enums\Side;
 
 /**
  * @see https://en.wikipedia.org/wiki/ISO_4217
@@ -30,8 +30,7 @@ class Currency
 
     #[Filter\AtLeast]
     private int $digits,
-  )
-  {
+  ) {
   }
 
   public function getNumber(): string

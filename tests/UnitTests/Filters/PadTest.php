@@ -1,12 +1,16 @@
 <?php declare(strict_types=1);
 
-namespace UnitTests\Filters;
+namespace Jawira\SanitizerTests\UnitTests\Filters;
 
-use Jawira\Sanitizer\Enums\Side;
 use Jawira\Sanitizer\Attribute\Pad;
+use Jawira\Sanitizer\Enums\Side;
+use Jawira\Sanitizer\Exceptions\FilterException;
+use Jawira\SanitizerTests\Dummies\Label;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use function normalizer_is_normalized;
+use function normalizer_normalize;
 
 #[CoversClass(Pad::class)]
 class PadTest extends TestCase
@@ -26,9 +30,9 @@ class PadTest extends TestCase
       ['', true],
       ['a', true],
       [' ', true],
-      ["hello-world", true],
-      ["10e13", true],
-      ["false", true],
+      ['hello-world', true],
+      ['10e13', true],
+      ['false', true],
       ["\t", true],
       [123, false],
       [1.1, false],
@@ -150,4 +154,95 @@ class PadTest extends TestCase
     ];
   }
 
+  #[DataProvider('preconditionProvider')]
+  public function testPrecondition(mixed $value, bool $expected): void
+  {
+    $this->assertSame($expected, (new Pad(5))->precondition($value));
+  }
+
+  public static function preconditionProvider(): array
+  {
+    return [
+      'string'     => ['abc', true],
+      'int'        => [42, false],
+      'stringable' => [new Label('abc'), false],
+    ];
+  }
+
+  #[DataProvider('filterEdgeCasesProvider')]
+  public function testFilterEdgeCases(int $length, string $padString, Side $side, string $value, string $expected): void
+  {
+    $this->assertSame($expected, (new Pad($length, $padString, $side))->filter($value));
+  }
+
+  public static function filterEdgeCasesProvider(): array
+  {
+    return [
+      'default pads right with space'   => [5, ' ', Side::Right, 'abc', 'abc  '],
+      'zero fill'                       => [5, '0', Side::Left, '42', '00042'],
+      'zip code'                        => [5, '0', Side::Left, '1000', '01000'],
+      'both even'                       => [6, '-', Side::Both, 'ab', '--ab--'],
+      'both odd'                        => [5, '-', Side::Both, 'ab', '-ab--'],
+      'multi-char pad right'            => [5, 'ab', Side::Right, 'x', 'xabab'],
+      'multi-char pad truncated'        => [4, 'ab', Side::Right, 'x', 'xaba'],
+      'multi-char pad left'             => [6, '12', Side::Left, 'x', '12121x'],
+      'unicode pad string'              => [5, 'é', Side::Right, 'a', 'aéééé'],
+      'emoji pad string'                => [3, '😷', Side::Left, 'a', '😷😷a'],
+      'unicode value'                   => [3, ' ', Side::Right, '日本', '日本 '],
+      'combining value is one grapheme' => [3, '.', Side::Right, "a\u{332}", "a\u{332}.."],
+      'zwj family is one grapheme'      => [3, '.', Side::Right, '👨‍👩‍👧', '👨‍👩‍👧..'],
+      'flag is one grapheme'            => [2, '.', Side::Left, '🇧🇪', '.🇧🇪'],
+      'exact length unchanged'          => [3, '-', Side::Both, 'abc', 'abc'],
+      'longer value unchanged'          => [2, '-', Side::Both, 'abcdef', 'abcdef'],
+      'zero length unchanged'           => [0, '-', Side::Right, 'abc', 'abc'],
+      'negative length unchanged'       => [-5, '-', Side::Left, 'abc', 'abc'],
+      'empty value'                     => [3, '*', Side::Right, '', '***'],
+      'empty value, both'               => [3, '*', Side::Both, '', '***'],
+    ];
+  }
+
+  #[DataProvider('filterEdgeCasesProvider')]
+  public function testResultIsAtLeastLength(int $length, string $padString, Side $side, string $value): void
+  {
+    $result = (new Pad($length, $padString, $side))->filter($value);
+
+    $this->assertGreaterThanOrEqual($length, grapheme_strlen($result));
+  }
+
+  #[DataProvider('filterEdgeCasesProvider')]
+  public function testOriginalValueIsKept(int $length, string $padString, Side $side, string $value): void
+  {
+    $result = (new Pad($length, $padString, $side))->filter($value);
+
+    $this->assertStringContainsString(normalizer_normalize($value), $result);
+  }
+
+  /**
+   * symfony/string normalizes strings to NFC, so decomposed input is changed
+   * even when no padding is added.
+   */
+  #[DataProvider('normalizationProvider')]
+  public function testValueIsNormalizedToNfc(int $length, string $value, string $expected): void
+  {
+    $result = (new Pad($length))->filter($value);
+
+    $this->assertSame($expected, $result);
+    $this->assertTrue(normalizer_is_normalized($result));
+  }
+
+  public static function normalizationProvider(): array
+  {
+    return [
+      'no padding needed' => [0, "e\u{301}", "\u{E9}"],
+      'with padding'      => [3, "e\u{301}", "\u{E9}  "],
+      'hangul jamo'       => [0, "\u{1100}\u{1161}", "\u{AC00}"],
+      'already nfc'       => [0, "\u{E9}", "\u{E9}"],
+    ];
+  }
+
+  public function testFilterRejectsNonStrings(): void
+  {
+    $this->expectException(FilterException::class);
+    (new Pad(5))->filter(42);
+  }
 }
