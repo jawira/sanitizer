@@ -2,14 +2,20 @@
 
 namespace Jawira\SanitizerTests\UnitTests\Filters;
 
+use DateTime;
+use DateTimeImmutable;
+use DateTimeInterface;
 use Jawira\Sanitizer\Attribute\AtMost;
+use Jawira\Sanitizer\Toolbox\Comparison;
 use Jawira\SanitizerTests\Dummies\Label;
 use Jawira\SanitizerTests\Dummies\Suit;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(AtMost::class)]
+#[UsesClass(Comparison::class)]
 class AtMostTest extends TestCase
 {
   #[DataProvider('checkProvider')]
@@ -191,5 +197,85 @@ class AtMostTest extends TestCase
     }
 
     return $data;
+  }
+
+  #[DataProvider('stringProvider')]
+  public function testStrings(string $bound, string $value, string $expected): void
+  {
+    $filter = new AtMost($bound);
+    $result = $filter->precondition($value) ? $filter->filter($value) : $value;
+
+    $this->assertSame($expected, $result);
+  }
+
+  public static function stringProvider(): array
+  {
+    return [
+      'lower'                         => ['m', 'z', 'm'],
+      'keep below'                    => ['m', 'a', 'a'],
+      'keep equal'                    => ['m', 'm', 'm'],
+      'lowercase sorts after uppercase' => ['Z', 'a', 'Z'],
+      'byte order, not alphabetical'  => ['b', 'banana', 'b'],
+      'numeric strings compare as numbers' => ['10', '9', '9'],
+    ];
+  }
+
+  #[DataProvider('dateProvider')]
+  public function testDates(string $bound, string $value, string $expected): void
+  {
+    $filter = new AtMost(new DateTimeImmutable($bound));
+    $date   = new DateTimeImmutable($value);
+    $result = $filter->precondition($date) ? $filter->filter($date) : $date;
+
+    $this->assertInstanceOf(DateTimeInterface::class, $result);
+    $this->assertSame($expected, $result->format('Y-m-d'));
+  }
+
+  public static function dateProvider(): array
+  {
+    return [
+      'lower'       => ['2020-01-01', '2024-06-15', '2020-01-01'],
+      'keep before' => ['2020-01-01', '1999-12-31', '1999-12-31'],
+      'keep equal'  => ['2020-01-01', '2020-01-01', '2020-01-01'],
+    ];
+  }
+
+  public function testMutableDateIsComparedToImmutableBound(): void
+  {
+    $filter = new AtMost(new DateTimeImmutable('2020-01-01'));
+
+    $this->assertTrue($filter->precondition(new DateTime('2024-01-01')));
+  }
+
+  public function testDateBoundIsCloned(): void
+  {
+    $bound  = new DateTimeImmutable('2020-01-01');
+    $filter = new AtMost($bound);
+    $result = $filter->filter(new DateTimeImmutable('2024-01-01'));
+
+    $this->assertEquals($bound, $result);
+    $this->assertNotSame($bound, $result);
+  }
+
+  #[DataProvider('incompatibleTypesProvider')]
+  public function testIncompatibleTypesAreIgnored(int|float|string|DateTimeInterface $bound, mixed $value): void
+  {
+    $this->assertFalse((new AtMost($bound))->precondition($value));
+  }
+
+  public static function incompatibleTypesProvider(): array
+  {
+    return [
+      'int bound, null value'       => [5, null],
+      'int bound, numeric string'   => [5, '9'],
+      'int bound, date'             => [5, new DateTimeImmutable('2000-01-01')],
+      'string bound, null value'    => ['m', null],
+      'string bound, int value'     => ['m', 99],
+      'string bound, stringable'    => ['m', new Label('z')],
+      'string bound, enum'          => ['m', Suit::Hearts],
+      'date bound, null value'      => [new DateTimeImmutable('2020-01-01'), null],
+      'date bound, date string'     => [new DateTimeImmutable('2020-01-01'), '2024-01-01'],
+      'date bound, timestamp'       => [new DateTimeImmutable('2020-01-01'), PHP_INT_MAX],
+    ];
   }
 }
