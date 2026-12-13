@@ -96,4 +96,4 @@ class User {
 
 ## See also
 
-[Pad](Pad.md) - Pad a string to a certain length with another string.
+* [Pad](Pad.md) - Pad a string to a certain length with another string.

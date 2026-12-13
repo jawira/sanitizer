@@ -6,6 +6,12 @@ whitespace, inconsistent letter case, stray characters, out-of-range numbers...
 Instead of cleaning each value by hand, declare how each property should be
 cleaned, and let the sanitizer do the work.
 
+## Install
+
+```console
+composer require jawira/sanitizer
+```
+
 ## When to use it
 
 This library is especially useful when data comes from **non-human sources**,
@@ -55,8 +61,6 @@ $sanitizer->sanitize($user);
 
 echo $user->name; // 'Bob'
 ```
-
-Interface `SanitizerInterface` is also available.
 
 ## How it works
 
@@ -203,10 +207,30 @@ $sanitizer->sanitize($user);              // 1. Clean
 $violations = $validator->validate($user); // 2. Check
 ```
 
-## Install
+## Interface
 
-```console
-composer require jawira/sanitizer
+`Sanitizer` implements `SanitizerInterface`. Type-hint the interface rather than
+the class: frameworks with dependency injection, like Symfony, can then inject
+the sanitizer automatically, and it is easy to replace with a mock in tests.
+
+```php
+use Jawira\Sanitizer\SanitizerInterface;
+
+class UserImporter {
+    public function __construct(private SanitizerInterface $sanitizer) {}
+}
+```
+
+In Symfony, classes from `vendor/` are not registered automatically, so register
+the service and its alias in `config/services.yaml` (see
+[Explicitly configuring services](https://symfony.com/doc/current/service_container.html#explicitly-configuring-services-and-arguments)
+and
+[Working with interfaces](https://symfony.com/doc/current/service_container/autowiring.html#working-with-interfaces)):
+
+```yaml
+services:
+    Jawira\Sanitizer\Sanitizer: ~
+    Jawira\Sanitizer\SanitizerInterface: '@Jawira\Sanitizer\Sanitizer'
 ```
 
 ## List of available sanitizers
@@ -225,6 +249,7 @@ composer require jawira/sanitizer
 |----------------------------------|-----------------------------------------------|--------------------------------------------|
 | [AtLeast](Comparison/AtLeast.md) | _int_, _float_, _string_, _DateTimeInterface_ | Value is at least equal to provided bound. |
 | [AtMost](Comparison/AtMost.md)   | _int_, _float_, _string_, _DateTimeInterface_ | Value is at most equal to provided bound.  |
+| [Clamp](Comparison/Clamp.md)     | _int_, _float_, _string_, _DateTimeInterface_ | Value is kept between provided bounds.     |
 
 ### Letter case sanitizers
 

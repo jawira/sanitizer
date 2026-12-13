@@ -1,3 +1,5 @@
+![jawira/sanitizer](https://opengraph.githubassets.com/1/jawira/sanitizer)
+
 # 😷 jawira/sanitizer
 
 **Sanitize your objects with attributes.**
