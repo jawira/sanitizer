@@ -105,4 +105,4 @@ class Product {
 
 ## See also
 
-[ToString](ToString.md) - Casts value to _string_.
+* [ToString](ToString.md) - Casts value to _string_.

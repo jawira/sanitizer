@@ -60,4 +60,4 @@ new class implements Stringable {
 
 ## See also
 
-[ToInt](ToInt.md) - Casts value to _integer_.
+* [ToInt](ToInt.md) - Casts value to _integer_.

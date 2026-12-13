@@ -62,5 +62,5 @@ class Article {
 
 ## See also
 
-[Replace](Replace.md) - Replace all occurrences of the search _string_ with the
+* [Replace](Replace.md) - Replace all occurrences of the search _string_ with the
 replacement _string_.

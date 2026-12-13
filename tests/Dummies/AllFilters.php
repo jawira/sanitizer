@@ -24,6 +24,9 @@ class AllFilters
   #[Filter\AtMost(number: -1)]
   public mixed $atMost;
 
+  #[Filter\Clamp(min: 0, max: 100)]
+  public mixed $clamp;
+
   #[Filter\Digits]
   public mixed $digits;
 

@@ -11,7 +11,21 @@ its type matches the bound, any other value is ignored:
 | `string`                    | `string`                    |
 | `DateTimeInterface`         | `DateTimeInterface`         |
 
-For example, a numeric bound ignores `null` and numeric strings like `"5"`.
+!!! note "Numeric strings are not numbers"
+
+    When the bound is `int` or `float`, only `int` and `float` values are
+    compared. Numeric strings like `"5"`, as well as `null`, are left
+    untouched, even if PHP is able to compare them with a number. This way
+    AtMost never changes the type of a value: applying `AtMost(10)` to `"50"`
+    would return the `int` `10`.
+
+    To sanitize numeric strings, cast them first with [ToInt](../Cast/ToInt.md):
+
+    ```php
+    #[Filter\ToInt]
+    #[Filter\AtMost(number: 10)]
+    public int|string $level;
+    ```
 
 ## Basic usage
 
@@ -39,7 +53,7 @@ Default value is <em>0</em>.
 
 ## Examples
 
-Value must be negative or zero.
+Ensure the number is negative or zero.
 
 ```php
 use Jawira\Sanitizer\Attribute as Filter;
@@ -113,4 +127,5 @@ new DateTime('2026-03-15') → DateTime('2026-03-15')
 
 ## See also
 
-[AtLeast](AtLeast.md) - Value is at least equal to provided bound.
+* [AtLeast](AtLeast.md) - Value is at least equal to provided bound.
+* [Clamp](Clamp.md) - Value is kept between provided bounds.

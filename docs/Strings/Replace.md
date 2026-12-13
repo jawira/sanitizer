@@ -110,4 +110,4 @@ class Menu {
 
 ## See also
 
-[StripTags](StripTags.md) - Strip HTML and PHP tags from a _string_.
+* [StripTags](StripTags.md) - Strip HTML and PHP tags from a _string_.
