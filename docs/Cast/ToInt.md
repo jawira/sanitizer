@@ -7,6 +7,12 @@ Empty arrays return _0_, non-empty arrays return _1_.
 ToInt only works with `null`, `bool`, `float`, `string`, `array`, any other type
 is ignored.
 
+> [!WARNING]
+> Floats outside the integer range (e.g. `4.2E+20`), as well as `NAN` and
+> `INF`, are not representable as _integer_. The result of the cast is
+> undefined and platform dependent. Since PHP 8.5 this cast also triggers a
+> warning: _The float 4.2E+20 is not representable as an int, cast occurred_.
+
 ## Basic usage
 
 ```php
@@ -99,4 +105,4 @@ class Product {
 
 ## See also
 
-[ToString](ToString.md) - Casts value to _string_.
+* [ToString](ToString.md) - Casts value to _string_.

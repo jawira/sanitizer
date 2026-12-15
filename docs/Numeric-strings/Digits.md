@@ -4,7 +4,7 @@ Digits - Remove all characters except digits.
 
 The following characters are considered a digit `0123456789`.
 
-Digits only works with `strings`, any other type is ignored.
+Digits only works with `string`, any other type is ignored.
 
 ## Basic usage
 
@@ -42,6 +42,5 @@ class Phone {
 
 ## See also
 
-[IntegerChars](IntegerChars.md) - Remove all characters except `0-9`, `+`, `-`,
-and `.`.
+* [IntegerChars](IntegerChars.md) - Remove all characters except `0-9`, `+`, `-`.
 

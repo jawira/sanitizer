@@ -89,6 +89,25 @@ class Project {
 "しょうぼうし" → "し"
 ```
 
+Measure in graphemes to keep emoji and accented letters whole.
+
+```php
+use Jawira\Sanitizer\Attribute as Filter;
+use Jawira\Sanitizer\Enums\LengthMode;
+
+class Project {
+  #[Filter\MaxLength(1, LengthMode::Graphemes)]
+  public string $icon;
+}
+```
+
+```php
+"👨‍👩‍👧 family" → "👨‍👩‍👧"
+```
+
+With the default `LengthMode::Characters` the same value becomes `"👨"`,
+because this emoji is made of several characters.
+
 ## See also
 
 * [Trim](Trim.md) - Strip whitespace (or other characters) from the beginning and end of a string.

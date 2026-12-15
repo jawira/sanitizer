@@ -3,6 +3,7 @@
 /public/
 /vendor
 /.php-cs-fixer.cache
-/composer.lock
+/.php-cs-fixer.php
 /.phpunit.result.cache
 /build.svg
+/composer.lock

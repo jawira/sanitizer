@@ -18,17 +18,18 @@
   ],
   "homepage": "https://github.com/jawira/sanitizer",
   "require": {
-    "php": "^8.1",
-    "symfony/string": "^5.1 || ^6.0 || ^7.0"
+    "php": "^8.2",
+    "ext-filter": "*",
+    "ext-intl": "*",
+    "ext-mbstring": "*"
   },
   "require-dev": {
-    "ergebnis/composer-normalize": "^2.43",
-    "friendsofphp/php-cs-fixer": "^3.62",
-    "jawira/skeleton": "^2.23",
+    "friendsofphp/php-cs-fixer": "^3.95.33",
+    "jawira/annotation-updater": "^1.1",
+    "jawira/skeleton": "^2.33",
     "pds/skeleton": "^1.0",
-    "phpunit/phpunit": "^10.5.30",
-    "vimeo/psalm": "^5.25",
-    "ext-intl": "*"
+    "phpunit/phpunit": "^11.5.58",
+    "vimeo/psalm": "^7.37"
   },
   "autoload": {
     "psr-4": {
@@ -37,13 +38,10 @@
   },
   "autoload-dev": {
     "psr-4": {
-      "Dummies\\": "tests/Dummies"
+      "Jawira\\SanitizerTests\\": "tests/"
     }
   },
   "config": {
-    "allow-plugins": {
-      "ergebnis/composer-normalize": true
-    },
     "platform-check": true,
     "preferred-install": "dist",
     "sort-packages": true

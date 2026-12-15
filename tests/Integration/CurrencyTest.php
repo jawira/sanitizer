@@ -1,24 +1,35 @@
-<?php
+<?php declare(strict_types=1);
 
-namespace Integration;
+namespace Jawira\SanitizerTests\Integration;
 
-use Dummies\Currency;
 use Jawira\Sanitizer\Attribute\AtLeast;
 use Jawira\Sanitizer\Attribute\Digits;
 use Jawira\Sanitizer\Attribute\Pad;
 use Jawira\Sanitizer\Attribute\Trim;
 use Jawira\Sanitizer\Attribute\Uppercase;
 use Jawira\Sanitizer\Sanitizer;
+use Jawira\Sanitizer\Toolbox\Comparison;
+use Jawira\Sanitizer\Toolbox\Unicode;
+use Jawira\SanitizerTests\Dummies\Currency;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @internal
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
+ */
 #[CoversClass(AtLeast::class)]
 #[CoversClass(Digits::class)]
 #[CoversClass(Pad::class)]
 #[CoversClass(Sanitizer::class)]
 #[CoversClass(Trim::class)]
 #[CoversClass(Uppercase::class)]
+#[UsesClass(Comparison::class)]
+#[UsesClass(Unicode::class)]
 class CurrencyTest extends TestCase
 {
   private Sanitizer $sanitizer;

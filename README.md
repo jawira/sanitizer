@@ -1,3 +1,5 @@
+![jawira/sanitizer](https://opengraph.githubassets.com/1/jawira/sanitizer)
+
 # 😷 jawira/sanitizer
 
 **Sanitize your objects with attributes.**
@@ -7,6 +9,16 @@
 [![PHP Version Require](http://poser.pugx.org/jawira/sanitizer/require/php)](https://packagist.org/packages/jawira/sanitizer)
 [![License](http://poser.pugx.org/jawira/sanitizer/license)](https://packagist.org/packages/jawira/sanitizer)
 
+This library is useful in two cases:
+
+1. **User input** (web forms), to fix harmless issues before validation, like
+   trailing whitespace or letter case in an email. Users are not bothered with
+   errors for trivial mistakes.
+2. **Automated imports** (APIs, CSV files, database synchronization), where
+   nobody is there to fix invalid values and a single malformed value could
+   stop the whole execution. Sanitizers fix many of these values automatically,
+   so the process keeps running.
+
 ## Usage
 
 Add sanitizer attributes to your class:
@@ -14,10 +26,25 @@ Add sanitizer attributes to your class:
 ```php
 use Jawira\Sanitizer\Attribute as Filter;
 
-class User {
+class Customer {
     #[Filter\Trim]
     #[Filter\Title]
     public string $name;
+
+    #[Filter\Trim]
+    #[Filter\Lowercase]
+    public string $email;
+
+    #[Filter\Digits]
+    public string $phone;
+
+    #[Filter\AtLeast(0)]
+    #[Filter\AtMost(120)]
+    public int $age;
+
+    #[Filter\Trim]
+    #[Filter\EmptyStringToNull]
+    public ?string $company;
 }
 ```
 
@@ -26,13 +53,21 @@ Call `Sanitizer::sanitize` method to apply sanitizers:
 ```php
 use Jawira\Sanitizer\Sanitizer;
 
-$user = new User();
-$user->name = ' BOB ';
+$customer = new Customer();
+$customer->name    = '  jOHN doe ';
+$customer->email   = ' John.Doe@Example.COM ';
+$customer->phone   = '+1 (555) 123-4567';
+$customer->age     = 999;
+$customer->company = '   ';
 
 $sanitizer = new Sanitizer();
-$sanitizer->sanitize($user);
+$sanitizer->sanitize($customer);
 
-echo $user->name; // 'Bob'
+// $customer->name    → 'John Doe'
+// $customer->email   → 'john.doe@example.com'
+// $customer->phone   → '15551234567'
+// $customer->age     → 120
+// $customer->company → null
 ```
 
 Interface `SanitizerInterface` is also available.
@@ -49,7 +84,7 @@ composer require jawira/sanitizer
 
 ## Security
 
-> **Warning**<br>
+> [!WARNING]
 > Sanitization is not a replacement for a proper data validation mechanism and
 > database constraints.
 

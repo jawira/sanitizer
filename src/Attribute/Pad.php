@@ -5,41 +5,96 @@ namespace Jawira\Sanitizer\Attribute;
 use Attribute;
 use Jawira\Sanitizer\Enums\Side;
 use Jawira\Sanitizer\Exceptions\FilterException;
-use function Symfony\Component\String\u;
+use Jawira\Sanitizer\Toolbox\Unicode;
+use Override;
 
+use function grapheme_strlen;
+use function grapheme_substr;
+use function intdiv;
+use function is_int;
+use function is_string;
+use function str_repeat;
+
+/**
+ * @see https://jawira.github.io/sanitizer/Strings/Pad.html
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
+ */
 #[Attribute(Attribute::IS_REPEATABLE | Attribute::TARGET_PROPERTY)]
 class Pad implements CleanerInterface
 {
-  public function __construct(private int    $length,
-                              private string $padString = ' ',
-                              private Side   $side = Side::Right)
-  {
-  }
+  public function __construct(
+    private int $length,
+    private string $padString = ' ',
+    private Side $side = Side::Right
+  ) {}
 
   /**
-   * `str_pad` function only accepts strings.
+   * Only strings can be padded.
    */
+  #[Override]
   public function precondition(mixed $value): bool
   {
     return is_string($value);
   }
 
   /**
-   * Apply `str_pad` function adding pad to the right.
+   * Pad value to `length` graphemes using `padString`.
+   *
+   * Value and pad string are normalized to NFC, lengths are counted in
+   * graphemes (user-perceived characters), like a multibyte-aware `str_pad`.
+   *
+   * Normalization is not needed to count length, `grapheme_strlen` already
+   * counts precomposed and decomposed characters as one. It keeps backward
+   * compatibility: this filter used to rely on symfony/string, which always
+   * returns NFC strings, even when no padding is added.
+   * See {@see Unicode::normalize()}.
    */
+  #[Override]
   public function filter(mixed $value): string
   {
-    is_string($value) ?: throw new FilterException('Pad value must be string');
-    assert(is_string($value)); // Tell Psalm $value is string
+    is_string($value) or throw new FilterException('Pad value must be string');
 
-    $string = u($value);
+    $value = Unicode::normalize($value, 'Pad value must be valid UTF-8.');
+    $padString = Unicode::normalize($this->padString, 'Pad string must be valid UTF-8.');
+    $missing = $this->length - $this->length($value);
 
-    $padString = match ($this->side) {
-      Side::Left => $string->padStart($this->length, $this->padString),
-      Side::Right => $string->padEnd($this->length, $this->padString),
-      Side::Both => $string->padBoth($this->length, $this->padString),
+    if ($missing <= 0) {
+      return $value;
+    }
+
+    $this->length($padString) > 0 or throw new FilterException('Pad string must not be empty.');
+
+    return match ($this->side) {
+      Side::Left => $this->repeat($padString, $missing).$value,
+      Side::Right => $value.$this->repeat($padString, $missing),
+      Side::Both => $this->repeat($padString, intdiv($missing, 2))
+                    .$value
+                    .$this->repeat($padString, $missing - intdiv($missing, 2)),
     };
+  }
 
-    return $padString->toString();
+  /**
+   * String length in graphemes.
+   */
+  private function length(string $string): int
+  {
+    $length = grapheme_strlen($string);
+    is_int($length) or throw new FilterException('Unable to compute string length.');
+
+    return $length;
+  }
+
+  /**
+   * Repeat `$pad` until exactly `$graphemes` graphemes long.
+   */
+  private function repeat(string $pad, int $graphemes): string
+  {
+    $times = intdiv($graphemes, $this->length($pad)) + 1;
+    $repeated = grapheme_substr(str_repeat($pad, $times), 0, $graphemes);
+    is_string($repeated) or throw new FilterException('Unable to build padding.');
+
+    return $repeated;
   }
 }

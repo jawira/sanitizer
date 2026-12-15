@@ -18,7 +18,7 @@ class Article {
 ## Parameters
 
 <dl>
-<dt><em>type</em> <code>array</code> (optional):</dt>
+<dt><em>array</em> <code>allowedTags</code> (optional):</dt>
 <dd>
 Array of allowed tags.<br>
 Default value is empty array.
@@ -62,5 +62,5 @@ class Article {
 
 ## See also
 
-[Replace](Replace.md) - Replace all occurrences of the search _string_ with the
+* [Replace](Replace.md) - Replace all occurrences of the search _string_ with the
 replacement _string_.
