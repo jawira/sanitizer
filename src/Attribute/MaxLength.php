@@ -6,21 +6,25 @@ use Attribute;
 use Jawira\Sanitizer\Enums\LengthMode;
 use Jawira\Sanitizer\Exceptions\FilterException;
 use Override;
+
 use function grapheme_substr;
 use function is_string;
 use function mb_strcut;
 use function mb_substr;
 
 /**
- * @link https://jawira.github.io/sanitizer/Strings/MaxLength.html
+ * @see https://jawira.github.io/sanitizer/Strings/MaxLength.html
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
  */
 #[Attribute(Attribute::IS_REPEATABLE | Attribute::TARGET_PROPERTY)]
 class MaxLength implements CleanerInterface
 {
-  public function __construct(private int        $length,
-                              private LengthMode $mode = LengthMode::Characters)
-  {
-  }
+  public function __construct(
+    private int $length,
+    private LengthMode $mode = LengthMode::Characters
+  ) {}
 
   #[Override]
   public function precondition(mixed $value): bool

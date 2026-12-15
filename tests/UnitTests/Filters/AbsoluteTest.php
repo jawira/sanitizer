@@ -9,6 +9,15 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+use function fdiv;
+use function get_debug_type;
+
+/**
+ * @internal
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
+ */
 #[CoversClass(Absolute::class)]
 class AbsoluteTest extends TestCase
 {
@@ -46,15 +55,14 @@ class AbsoluteTest extends TestCase
       [null, false],
       [true, false],
       [false, false],
-      [array(), false],
+      [[], false],
     ];
   }
-
 
   #[DataProvider('filterProvider')]
   public function testFilter($value, $expected)
   {
-    $filter = new Absolute;
+    $filter = new Absolute();
     $result = $filter->filter($value);
 
     $this->assertSame($expected, $result);
@@ -94,23 +102,23 @@ class AbsoluteTest extends TestCase
   public static function preconditionProvider(): array
   {
     return [
-      'int max'           => [PHP_INT_MAX, true],
-      'int min'           => [PHP_INT_MIN, true],
-      'negative zero'     => [-0.0, true],
-      'infinity'          => [INF, true],
+      'int max' => [PHP_INT_MAX, true],
+      'int min' => [PHP_INT_MIN, true],
+      'negative zero' => [-0.0, true],
+      'infinity' => [INF, true],
       'negative infinity' => [-INF, true],
-      'nan'               => [NAN, true],
-      'float epsilon'     => [PHP_FLOAT_EPSILON, true],
-      'numeric string'    => ['-5', false],
-      'float string'      => ['-5.5', false],
-      'stringable'        => [new Label('-5'), false],
-      'enum'              => [Suit::Hearts, false],
-      'list of numbers'   => [[-1, -2], false],
+      'nan' => [NAN, true],
+      'float epsilon' => [PHP_FLOAT_EPSILON, true],
+      'numeric string' => ['-5', false],
+      'float string' => ['-5.5', false],
+      'stringable' => [new Label('-5'), false],
+      'enum' => [Suit::Hearts, false],
+      'list of numbers' => [[-1, -2], false],
     ];
   }
 
   #[DataProvider('filterEdgeCasesProvider')]
-  public function testFilterEdgeCases(int|float $value, int|float $expected): void
+  public function testFilterEdgeCases(float|int $value, float|int $expected): void
   {
     $this->assertSame($expected, (new Absolute())->filter($value));
   }
@@ -118,25 +126,25 @@ class AbsoluteTest extends TestCase
   public static function filterEdgeCasesProvider(): array
   {
     return [
-      'zero'                => [0, 0],
-      'one'                 => [1, 1],
-      'minus one'           => [-1, 1],
-      'int max'             => [PHP_INT_MAX, PHP_INT_MAX],
-      'minus int max'       => [-PHP_INT_MAX, PHP_INT_MAX],
-      'int min overflows'   => [PHP_INT_MIN, -(float)PHP_INT_MIN],
-      'half'                => [-0.5, 0.5],
-      'negative zero'       => [-0.0, 0.0],
-      'infinity'            => [INF, INF],
-      'negative infinity'   => [-INF, INF],
-      'float max'           => [-PHP_FLOAT_MAX, PHP_FLOAT_MAX],
-      'float min'           => [-PHP_FLOAT_MIN, PHP_FLOAT_MIN],
-      'float epsilon'       => [-PHP_FLOAT_EPSILON, PHP_FLOAT_EPSILON],
-      'scientific'          => [-1.5e-10, 1.5e-10],
-      'big scientific'      => [-1e300, 1e300],
-      'whole float'         => [-3.0, 3.0],
-      'octal literal'       => [-0o17, 15],
-      'hex literal'         => [-0xFF, 255],
-      'binary literal'      => [-0b101, 5],
+      'zero' => [0, 0],
+      'one' => [1, 1],
+      'minus one' => [-1, 1],
+      'int max' => [PHP_INT_MAX, PHP_INT_MAX],
+      'minus int max' => [-PHP_INT_MAX, PHP_INT_MAX],
+      'int min overflows' => [PHP_INT_MIN, -(float) PHP_INT_MIN],
+      'half' => [-0.5, 0.5],
+      'negative zero' => [-0.0, 0.0],
+      'infinity' => [INF, INF],
+      'negative infinity' => [-INF, INF],
+      'float max' => [-PHP_FLOAT_MAX, PHP_FLOAT_MAX],
+      'float min' => [-PHP_FLOAT_MIN, PHP_FLOAT_MIN],
+      'float epsilon' => [-PHP_FLOAT_EPSILON, PHP_FLOAT_EPSILON],
+      'scientific' => [-1.5e-10, 1.5e-10],
+      'big scientific' => [-1e300, 1e300],
+      'whole float' => [-3.0, 3.0],
+      'octal literal' => [-0o17, 15],
+      'hex literal' => [-0xFF, 255],
+      'binary literal' => [-0b101, 5],
       'positive float kept' => [2.718281828, 2.718281828],
     ];
   }
@@ -145,7 +153,7 @@ class AbsoluteTest extends TestCase
   {
     $result = (new Absolute())->filter(-0.0);
 
-    $this->assertSame('0', (string)$result);
+    $this->assertSame('0', (string) $result);
     $this->assertSame(INF, fdiv(1, $result), 'Sign bit must be cleared.');
   }
 
@@ -155,7 +163,7 @@ class AbsoluteTest extends TestCase
   }
 
   #[DataProvider('typePreservationProvider')]
-  public function testTypeIsPreservedWhenRepresentable(int|float $value, string $expectedType): void
+  public function testTypeIsPreservedWhenRepresentable(float|int $value, string $expectedType): void
   {
     $this->assertSame($expectedType, get_debug_type((new Absolute())->filter($value)));
   }
@@ -172,7 +180,7 @@ class AbsoluteTest extends TestCase
   }
 
   #[DataProvider('symmetryProvider')]
-  public function testSymmetry(int|float $value): void
+  public function testSymmetry(float|int $value): void
   {
     $filter = new Absolute();
 

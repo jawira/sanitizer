@@ -18,12 +18,18 @@ use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use TypeError;
 
+/**
+ * @internal
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
+ */
 #[CoversClass(Clamp::class)]
 #[UsesClass(Comparison::class)]
 class ClampTest extends TestCase
 {
   #[DataProvider('preconditionProvider')]
-  public function testPrecondition(int|float $min, int|float $max, mixed $value, bool $expected): void
+  public function testPrecondition(float|int $min, float|int $max, mixed $value, bool $expected): void
   {
     $this->assertSame($expected, (new Clamp($min, $max))->precondition($value));
   }
@@ -65,7 +71,7 @@ class ClampTest extends TestCase
   }
 
   #[DataProvider('filterProvider')]
-  public function testFilter(int|float $min, int|float $max, int|float $value, int|float $expected): void
+  public function testFilter(float|int $min, float|int $max, float|int $value, float|int $expected): void
   {
     $this->assertSame($expected, (new Clamp($min, $max))->filter($value));
   }
@@ -111,7 +117,7 @@ class ClampTest extends TestCase
   }
 
   #[DataProvider('nanProvider')]
-  public function testNanIsReturnedUnchanged(int|float $min, int|float $max): void
+  public function testNanIsReturnedUnchanged(float|int $min, float|int $max): void
   {
     $filter = new Clamp($min, $max);
 
@@ -128,7 +134,7 @@ class ClampTest extends TestCase
   }
 
   #[DataProvider('resultProvider')]
-  public function testResultIsAlwaysBetweenBounds(int|float $min, int|float $max, int|float $value): void
+  public function testResultIsAlwaysBetweenBounds(float|int $min, float|int $max, float|int $value): void
   {
     $filter = new Clamp($min, $max);
     $result = $filter->precondition($value) ? $filter->filter($value) : $value;
@@ -143,7 +149,7 @@ class ClampTest extends TestCase
     $data = [];
     foreach ([[-100, -1.5], [-1.5, 0], [0, 0], [0, 0.5], [0.5, 7], [7, 1e6]] as [$min, $max]) {
       foreach ([-1e9, -50, -1, -0.5, 0, 0.5, 1, 7, 50, 1e9] as $value) {
-        $data["min $min, max $max, value $value"] = [$min, $max, $value];
+        $data["min {$min}, max {$max}, value {$value}"] = [$min, $max, $value];
       }
     }
 
@@ -234,7 +240,7 @@ class ClampTest extends TestCase
   }
 
   #[DataProvider('incompatibleTypesProvider')]
-  public function testIncompatibleTypesAreIgnored(int|float|string|DateTimeInterface $min, int|float|string|DateTimeInterface $max, mixed $value): void
+  public function testIncompatibleTypesAreIgnored(DateTimeInterface|float|int|string $min, DateTimeInterface|float|int|string $max, mixed $value): void
   {
     $this->assertFalse((new Clamp($min, $max))->precondition($value));
   }
@@ -262,7 +268,7 @@ class ClampTest extends TestCase
   }
 
   #[DataProvider('invalidBoundsProvider')]
-  public function testInvalidBoundsThrowException(int|float|string|DateTimeInterface $min, int|float|string|DateTimeInterface $max, string $message): void
+  public function testInvalidBoundsThrowException(DateTimeInterface|float|int|string $min, DateTimeInterface|float|int|string $max, string $message): void
   {
     $this->expectException(FilterException::class);
     $this->expectExceptionMessage($message);

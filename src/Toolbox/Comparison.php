@@ -3,12 +3,16 @@
 namespace Jawira\Sanitizer\Toolbox;
 
 use DateTimeInterface;
+
 use function is_float;
 use function is_int;
 use function is_string;
 
 /**
  * Comparison helpers shared by filters.
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
  */
 class Comparison
 {
@@ -23,10 +27,10 @@ class Comparison
    * - string with string.
    * - DateTimeInterface with DateTimeInterface.
    *
-   * @param mixed                            $value Value to compare.
-   * @param int|float|string|DateTimeInterface $bound Bound to compare against.
+   * @param mixed                              $value value to compare
+   * @param DateTimeInterface|float|int|string $bound bound to compare against
    */
-  public static function areComparable(mixed $value, int|float|string|DateTimeInterface $bound): bool
+  public static function areComparable(mixed $value, DateTimeInterface|float|int|string $bound): bool
   {
     return match (true) {
       is_int($bound), is_float($bound) => is_int($value) || is_float($value),

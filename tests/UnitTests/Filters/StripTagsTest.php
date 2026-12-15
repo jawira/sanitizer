@@ -8,11 +8,16 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @internal
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
+ */
 #[CoversClass(StripTags::class)]
 class StripTagsTest extends TestCase
 {
   #[DataProvider('checkProvider')]
-
   public function testCheck($value, $expected)
   {
     $filter = new StripTags();
@@ -36,7 +41,7 @@ class StripTagsTest extends TestCase
       [null, false],
       [true, false],
       [false, false],
-      [array(), false],
+      [[], false],
     ];
   }
 
@@ -75,8 +80,8 @@ class StripTagsTest extends TestCase
   public static function preconditionProvider(): array
   {
     return [
-      'html'       => ['<b>x</b>', true],
-      'int'        => [1, false],
+      'html' => ['<b>x</b>', true],
+      'int' => [1, false],
       'stringable' => [new Label('<b>x</b>'), false],
     ];
   }
@@ -90,46 +95,46 @@ class StripTagsTest extends TestCase
   public static function filterEdgeCasesProvider(): array
   {
     return [
-      'script tag removed, content kept'  => ['<script>alert(1)</script>Hi', [], 'alert(1)Hi'],
-      'style tag'                         => ['<style>p{}</style>text', [], 'p{}text'],
-      'php tags removed'                  => ['<?php echo 1; ?>text', [], 'text'],
-      'short echo tag removed'            => ['<?= $x ?>text', [], 'text'],
-      'img with onerror'                  => ['<img src=x onerror=alert(1)>pic', [], 'pic'],
-      'iframe'                            => ['<iframe src="//evil"></iframe>ok', [], 'ok'],
-      'link'                              => ['<a href="https://example.com">link</a>', [], 'link'],
-      'uppercase tags'                    => ['<B>bold</B>', [], 'bold'],
-      'self closing'                      => ['a<br/>b<br />c', [], 'abc'],
-      'unclosed tag'                      => ['<b>bold', [], 'bold'],
-      'orphan closing tag'                => ['bold</b>', [], 'bold'],
-      'multiline tag'                     => ["<p\nclass=\"x\">hi</p>", [], 'hi'],
-      'attribute with greater than'       => ['<a title="a>b">x</a>', [], 'x'],
-      'nested'                            => ['<div><p><span>deep</span></p></div>', [], 'deep'],
-      'comment'                           => ['A <!-- B --> C', [], 'A  C'],
-      'empty comment'                     => ['A <!----> B', [], 'A  B'],
-      'multiline comment'                 => ["A <!-- B\n C\n D --> E", [], 'A  E'],
-      'tag inside comment'                => ['A <!-- <b>B</b> --> C', [], 'A  C'],
-      'doctype'                           => ['<!DOCTYPE html>text', [], 'text'],
-      'cdata'                             => ['<![CDATA[x]]>y', [], 'y'],
-      'greater than alone'                => ['2 > 1', [], '2 > 1'],
-      'arrow operators'                   => ['2 > 1 === true ==> $object->property', [], '2 > 1 === true ==> $object->property'],
-      'less than followed by space'       => ['1 < 2', [], '1 < 2'],
-      'entities are not decoded'          => ['&lt;b&gt;x&lt;/b&gt;', [], '&lt;b&gt;x&lt;/b&gt;'],
-      'unicode content'                   => ['<p>Ελληνικά 😷</p>', [], 'Ελληνικά 😷'],
-      'allowed tag keeps attributes'      => ['<a href="x" onclick="evil()">link</a>', ['a'], '<a href="x" onclick="evil()">link</a>'],
-      'allowed tag is case insensitive'   => ['<B>bold</B>', ['b'], '<B>bold</B>'],
-      'allowed self closing'              => ['a<br/>b', ['br'], 'a<br/>b'],
-      'allowed and removed mix'           => ['<p><b>x</b><i>y</i></p>', ['b'], '<b>x</b>y'],
-      'allowed several'                   => ['<a>1</a><b>2</b><hr><i>3</i>', ['a', 'b', 'hr'], '<a>1</a><b>2</b><hr>3'],
+      'script tag removed, content kept' => ['<script>alert(1)</script>Hi', [], 'alert(1)Hi'],
+      'style tag' => ['<style>p{}</style>text', [], 'p{}text'],
+      'php tags removed' => ['<?php echo 1; ?>text', [], 'text'],
+      'short echo tag removed' => ['<?= $x ?>text', [], 'text'],
+      'img with onerror' => ['<img src=x onerror=alert(1)>pic', [], 'pic'],
+      'iframe' => ['<iframe src="//evil"></iframe>ok', [], 'ok'],
+      'link' => ['<a href="https://example.com">link</a>', [], 'link'],
+      'uppercase tags' => ['<B>bold</B>', [], 'bold'],
+      'self closing' => ['a<br/>b<br />c', [], 'abc'],
+      'unclosed tag' => ['<b>bold', [], 'bold'],
+      'orphan closing tag' => ['bold</b>', [], 'bold'],
+      'multiline tag' => ["<p\nclass=\"x\">hi</p>", [], 'hi'],
+      'attribute with greater than' => ['<a title="a>b">x</a>', [], 'x'],
+      'nested' => ['<div><p><span>deep</span></p></div>', [], 'deep'],
+      'comment' => ['A <!-- B --> C', [], 'A  C'],
+      'empty comment' => ['A <!----> B', [], 'A  B'],
+      'multiline comment' => ["A <!-- B\n C\n D --> E", [], 'A  E'],
+      'tag inside comment' => ['A <!-- <b>B</b> --> C', [], 'A  C'],
+      'doctype' => ['<!DOCTYPE html>text', [], 'text'],
+      'cdata' => ['<![CDATA[x]]>y', [], 'y'],
+      'greater than alone' => ['2 > 1', [], '2 > 1'],
+      'arrow operators' => ['2 > 1 === true ==> $object->property', [], '2 > 1 === true ==> $object->property'],
+      'less than followed by space' => ['1 < 2', [], '1 < 2'],
+      'entities are not decoded' => ['&lt;b&gt;x&lt;/b&gt;', [], '&lt;b&gt;x&lt;/b&gt;'],
+      'unicode content' => ['<p>Ελληνικά 😷</p>', [], 'Ελληνικά 😷'],
+      'allowed tag keeps attributes' => ['<a href="x" onclick="evil()">link</a>', ['a'], '<a href="x" onclick="evil()">link</a>'],
+      'allowed tag is case insensitive' => ['<B>bold</B>', ['b'], '<B>bold</B>'],
+      'allowed self closing' => ['a<br/>b', ['br'], 'a<br/>b'],
+      'allowed and removed mix' => ['<p><b>x</b><i>y</i></p>', ['b'], '<b>x</b>y'],
+      'allowed several' => ['<a>1</a><b>2</b><hr><i>3</i>', ['a', 'b', 'hr'], '<a>1</a><b>2</b><hr>3'],
       'allowed tag does not allow script' => ['<b><script>x</script></b>', ['b'], '<b>x</b>'],
-      'no tags'                           => ['plain text', [], 'plain text'],
-      'empty'                             => ['', ['b'], ''],
+      'no tags' => ['plain text', [], 'plain text'],
+      'empty' => ['', ['b'], ''],
     ];
   }
 
   #[DataProvider('filterEdgeCasesProvider')]
   public function testNoTagsRemainWhenNothingIsAllowed(string $value, array $allowedTags): void
   {
-    if ($allowedTags !== []) {
+    if ([] !== $allowedTags) {
       $this->assertIsString((new StripTags($allowedTags))->filter($value));
 
       return;

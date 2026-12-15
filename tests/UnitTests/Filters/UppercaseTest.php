@@ -8,6 +8,12 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @internal
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
+ */
 #[CoversClass(Uppercase::class)]
 class UppercaseTest extends TestCase
 {
@@ -37,7 +43,7 @@ class UppercaseTest extends TestCase
       [null, false],
       [true, false],
       [false, false],
-      [array(), false],
+      [[], false],
     ];
   }
 
@@ -76,9 +82,9 @@ class UppercaseTest extends TestCase
   public static function preconditionProvider(): array
   {
     return [
-      'string'     => ['abc', true],
-      'int'        => [1, false],
-      'false'      => [false, false],
+      'string' => ['abc', true],
+      'int' => [1, false],
+      'false' => [false, false],
       'stringable' => [new Label('abc'), false],
     ];
   }
@@ -92,27 +98,27 @@ class UppercaseTest extends TestCase
   public static function filterEdgeCasesProvider(): array
   {
     return [
-      'ascii'                => ['string', 'STRING'],
-      'mixed'                => ['aBc1@3', 'ABC1@3'],
-      'spaced'               => ['a B c', 'A B C'],
-      'latin-1'              => ['àéîõü', 'ÀÉÎÕÜ'],
+      'ascii' => ['string', 'STRING'],
+      'mixed' => ['aBc1@3', 'ABC1@3'],
+      'spaced' => ['a B c', 'A B C'],
+      'latin-1' => ['àéîõü', 'ÀÉÎÕÜ'],
       'umlaut, enye, digits' => ['üñ123', 'ÜÑ123'],
-      'y with diaeresis'     => ['ÿ', 'Ÿ'],
-      'nordic'               => ['æøå', 'ÆØÅ'],
-      'polish'               => ['łódź', 'ŁÓDŹ'],
-      'sharp s expands'      => ['straße', 'STRASSE'],
-      'fi ligature expands'  => ['ﬁne', 'FINE'],
-      'greek'                => ['αβγδ', 'ΑΒΓΔ'],
-      'greek final sigma'    => ['ς', 'Σ'],
-      'cyrillic'             => ['привет', 'ПРИВЕТ'],
-      'fullwidth'            => ['ａｂｃ', 'ＡＢＣ'],
-      'titlecase digraph'    => ['ǅ', 'Ǆ'],
-      'circled letters'      => ['ⓐⓑ', 'ⒶⒷ'],
-      'cjk unchanged'        => ['日本語', '日本語'],
-      'emoji unchanged'      => ['😷🐘', '😷🐘'],
-      'digits unchanged'     => ['0123456789', '0123456789'],
+      'y with diaeresis' => ['ÿ', 'Ÿ'],
+      'nordic' => ['æøå', 'ÆØÅ'],
+      'polish' => ['łódź', 'ŁÓDŹ'],
+      'sharp s expands' => ['straße', 'STRASSE'],
+      'fi ligature expands' => ['ﬁne', 'FINE'],
+      'greek' => ['αβγδ', 'ΑΒΓΔ'],
+      'greek final sigma' => ['ς', 'Σ'],
+      'cyrillic' => ['привет', 'ПРИВЕТ'],
+      'fullwidth' => ['ａｂｃ', 'ＡＢＣ'],
+      'titlecase digraph' => ['ǅ', 'Ǆ'],
+      'circled letters' => ['ⓐⓑ', 'ⒶⒷ'],
+      'cjk unchanged' => ['日本語', '日本語'],
+      'emoji unchanged' => ['😷🐘', '😷🐘'],
+      'digits unchanged' => ['0123456789', '0123456789'],
       'whitespace unchanged' => [" \t\n\r", " \t\n\r"],
-      'empty'                => ['', ''],
+      'empty' => ['', ''],
     ];
   }
 

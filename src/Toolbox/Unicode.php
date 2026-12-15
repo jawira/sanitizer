@@ -3,11 +3,15 @@
 namespace Jawira\Sanitizer\Toolbox;
 
 use Jawira\Sanitizer\Exceptions\FilterException;
+
 use function is_string;
 use function normalizer_normalize;
 
 /**
  * Unicode helpers shared by filters.
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
  */
 class Unicode
 {
@@ -27,8 +31,8 @@ class Unicode
    * It also acts as UTF-8 validation: `normalizer_normalize` returns false on
    * invalid UTF-8, in that case a FilterException is thrown.
    *
-   * @param string $string String to normalize.
-   * @param string $error  Exception message used when $string is not valid UTF-8.
+   * @param string $string string to normalize
+   * @param string $error  exception message used when $string is not valid UTF-8
    */
   public static function normalize(string $string, string $error): string
   {

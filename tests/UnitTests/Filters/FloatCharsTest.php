@@ -8,6 +8,12 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @internal
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
+ */
 #[CoversClass(FloatChars::class)]
 class FloatCharsTest extends TestCase
 {
@@ -41,7 +47,7 @@ class FloatCharsTest extends TestCase
       [null, false],
       [true, false],
       [false, false],
-      [array(), false],
+      [[], false],
     ];
   }
 
@@ -173,11 +179,11 @@ class FloatCharsTest extends TestCase
   public static function preconditionProvider(): array
   {
     return [
-      'string'     => ['1.5', true],
-      'empty'      => ['', true],
-      'int'        => [1, false],
-      'float'      => [1.5, false],
-      'infinity'   => [INF, false],
+      'string' => ['1.5', true],
+      'empty' => ['', true],
+      'int' => [1, false],
+      'float' => [1.5, false],
+      'infinity' => [INF, false],
       'stringable' => [new Label('1.5'), false],
     ];
   }
@@ -191,44 +197,44 @@ class FloatCharsTest extends TestCase
   public static function filterEdgeCasesProvider(): array
   {
     return [
-      'plain float'                       => ['3.14', false, false, '3.14'],
-      'leading dot'                       => ['.5', false, false, '.5'],
-      'negative leading dot'              => ['-.5', false, false, '-.5'],
-      'trailing dot'                      => ['5.', false, false, '5.'],
-      'several dots are kept'             => ['1.2.3', false, false, '1.2.3'],
-      'thousand removed by default'       => ['1,234.56', false, false, '1234.56'],
-      'thousand kept'                     => ['1,234.56', true, false, '1,234.56'],
-      'european decimal comma removed'    => ['12,50 €', false, false, '1250'],
-      'european decimal comma kept'       => ['12,50 €', true, false, '12,50'],
-      'scientific removed by default'     => ['1.5e3', false, false, '1.53'],
-      'scientific kept'                   => ['1.5e3', false, true, '1.5e3'],
-      'uppercase scientific kept'         => ['1.5E-3', false, true, '1.5E-3'],
-      'every e is kept'                   => ['eee', false, true, 'eee'],
-      'all flags'                         => ['1,000.5E+3', true, true, '1,000.5E+3'],
-      'all flags, noise removed'          => ['~1,000.5E+3 units', true, true, '1,000.5E+3'],
-      'no flags, all removed'             => ['1,000.5E+3', false, false, '1000.5+3'],
-      'currency prefix'                   => ['$ 12.50', false, false, '12.50'],
-      'currency suffix'                   => ['12.50 USD', false, false, '12.50'],
-      'percentage'                        => ['-12.5%', false, false, '-12.5'],
-      'inner spaces'                      => ['1 234.5', false, false, '1234.5'],
-      'apostrophe thousand removed'       => ["1'234.5", true, false, '1234.5'],
-      'fullwidth removed'                 => ['１．５', true, true, ''],
-      'arabic-indic removed'              => ['١٫٥', true, true, ''],
-      'emoji'                             => ['😷1.5😷', false, false, '1.5'],
-      'text'                              => ['not a number', false, false, ''],
-      'text with e'                       => ['seven', false, true, 'ee'],
-      'invalid utf-8'                     => ["1\xff.5", false, false, '1.5'],
-      'empty'                             => ['', true, true, ''],
+      'plain float' => ['3.14', false, false, '3.14'],
+      'leading dot' => ['.5', false, false, '.5'],
+      'negative leading dot' => ['-.5', false, false, '-.5'],
+      'trailing dot' => ['5.', false, false, '5.'],
+      'several dots are kept' => ['1.2.3', false, false, '1.2.3'],
+      'thousand removed by default' => ['1,234.56', false, false, '1234.56'],
+      'thousand kept' => ['1,234.56', true, false, '1,234.56'],
+      'european decimal comma removed' => ['12,50 €', false, false, '1250'],
+      'european decimal comma kept' => ['12,50 €', true, false, '12,50'],
+      'scientific removed by default' => ['1.5e3', false, false, '1.53'],
+      'scientific kept' => ['1.5e3', false, true, '1.5e3'],
+      'uppercase scientific kept' => ['1.5E-3', false, true, '1.5E-3'],
+      'every e is kept' => ['eee', false, true, 'eee'],
+      'all flags' => ['1,000.5E+3', true, true, '1,000.5E+3'],
+      'all flags, noise removed' => ['~1,000.5E+3 units', true, true, '1,000.5E+3'],
+      'no flags, all removed' => ['1,000.5E+3', false, false, '1000.5+3'],
+      'currency prefix' => ['$ 12.50', false, false, '12.50'],
+      'currency suffix' => ['12.50 USD', false, false, '12.50'],
+      'percentage' => ['-12.5%', false, false, '-12.5'],
+      'inner spaces' => ['1 234.5', false, false, '1234.5'],
+      'apostrophe thousand removed' => ["1'234.5", true, false, '1234.5'],
+      'fullwidth removed' => ['１．５', true, true, ''],
+      'arabic-indic removed' => ['١٫٥', true, true, ''],
+      'emoji' => ['😷1.5😷', false, false, '1.5'],
+      'text' => ['not a number', false, false, ''],
+      'text with e' => ['seven', false, true, 'ee'],
+      'invalid utf-8' => ["1\xff.5", false, false, '1.5'],
+      'empty' => ['', true, true, ''],
     ];
   }
 
   #[DataProvider('filterEdgeCasesProvider')]
   public function testResultOnlyContainsAllowedChars(string $value, bool $thousand, bool $scientific): void
   {
-    $allowed = '0-9+\-.' . ($thousand ? ',' : '') . ($scientific ? 'eE' : '');
+    $allowed = '0-9+\-.'.($thousand ? ',' : '').($scientific ? 'eE' : '');
     $result = (new FloatChars($thousand, $scientific))->filter($value);
 
-    $this->assertMatchesRegularExpression("/^[$allowed]*$/D", $result);
+    $this->assertMatchesRegularExpression("/^[{$allowed}]*$/D", $result);
   }
 
   public function testDefaultsDisableThousandAndScientific(): void

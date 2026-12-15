@@ -5,6 +5,7 @@ namespace Jawira\Sanitizer\Attribute;
 use Attribute;
 use Jawira\Sanitizer\Enums\Side;
 use Override;
+
 use function assert;
 use function is_string;
 use function ltrim;
@@ -12,15 +13,18 @@ use function rtrim;
 use function trim;
 
 /**
- * @link https://jawira.github.io/sanitizer/Strings/Trim.html
+ * @see https://jawira.github.io/sanitizer/Strings/Trim.html
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
  */
 #[Attribute(Attribute::IS_REPEATABLE | Attribute::TARGET_PROPERTY)]
 class Trim implements CleanerInterface
 {
-  public function __construct(private string $characters = " \t\n\r\0\x0B",
-                              private Side   $side = Side::Both)
-  {
-  }
+  public function __construct(
+    private string $characters = " \t\n\r\0\x0B",
+    private Side $side = Side::Both
+  ) {}
 
   /**
    * `trim` function only accepts strings.

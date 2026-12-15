@@ -5,11 +5,15 @@ namespace Jawira\Sanitizer\Attribute;
 use Attribute;
 use Jawira\Sanitizer\Exceptions\FilterException;
 use Override;
+
 use function is_string;
 use function preg_replace;
 
 /**
- * @link https://jawira.github.io/sanitizer/Numeric-strings/Digits.html
+ * @see https://jawira.github.io/sanitizer/Numeric-strings/Digits.html
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
  */
 #[Attribute(Attribute::IS_REPEATABLE | Attribute::TARGET_PROPERTY)]
 class Digits implements CleanerInterface
@@ -27,6 +31,7 @@ class Digits implements CleanerInterface
 
     $result = preg_replace('#\D+#', '', $value);
     is_string($result) or throw new FilterException('String must be returned.'); // Make psalm happy.
+
     return $result;
   }
 }

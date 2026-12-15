@@ -9,6 +9,9 @@ use Jawira\Sanitizer\Enums\Side;
 /**
  * One property per filter, declared with named arguments, to check every
  * attribute can be instantiated by reflection.
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
  */
 class AllFilters
 {

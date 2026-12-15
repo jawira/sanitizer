@@ -4,6 +4,10 @@ namespace Jawira\SanitizerTests\Dummies;
 
 use Jawira\Sanitizer\Attribute as Filter;
 
+/**
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
+ */
 class User
 {
   #[Filter\Trim]

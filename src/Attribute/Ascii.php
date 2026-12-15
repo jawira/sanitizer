@@ -4,22 +4,25 @@ namespace Jawira\Sanitizer\Attribute;
 
 use Attribute;
 use Override;
-use const FILTER_FLAG_STRIP_HIGH;
-use const FILTER_FLAG_STRIP_LOW;
-use const FILTER_UNSAFE_RAW;
+
 use function assert;
 use function filter_var;
 use function is_string;
 
+use const FILTER_FLAG_STRIP_HIGH;
+use const FILTER_FLAG_STRIP_LOW;
+use const FILTER_UNSAFE_RAW;
+
 /**
- * @link https://jawira.github.io/sanitizer/Strings/Ascii.html
+ * @see https://jawira.github.io/sanitizer/Strings/Ascii.html
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
  */
 #[Attribute(Attribute::IS_REPEATABLE | Attribute::TARGET_PROPERTY)]
 class Ascii implements CleanerInterface
 {
-  public function __construct(private bool $onlyPrintable = false)
-  {
-  }
+  public function __construct(private bool $onlyPrintable = false) {}
 
   #[Override]
   public function precondition(mixed $value): bool
