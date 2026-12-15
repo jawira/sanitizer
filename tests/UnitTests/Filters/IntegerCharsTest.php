@@ -8,6 +8,12 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @internal
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
+ */
 #[CoversClass(IntegerChars::class)]
 class IntegerCharsTest extends TestCase
 {
@@ -41,7 +47,7 @@ class IntegerCharsTest extends TestCase
       [null, false],
       [true, false],
       [false, false],
-      [array(), false],
+      [[], false],
     ];
   }
 
@@ -88,10 +94,10 @@ class IntegerCharsTest extends TestCase
   public static function preconditionProvider(): array
   {
     return [
-      'string'     => ['12', true],
-      'empty'      => ['', true],
-      'int'        => [12, false],
-      'float'      => [1.2, false],
+      'string' => ['12', true],
+      'empty' => ['', true],
+      'int' => [12, false],
+      'float' => [1.2, false],
       'stringable' => [new Label('12'), false],
     ];
   }
@@ -105,28 +111,28 @@ class IntegerCharsTest extends TestCase
   public static function filterEdgeCasesProvider(): array
   {
     return [
-      'already integer'        => ['42', '42'],
-      'negative'               => ['-42', '-42'],
-      'positive sign'          => ['+42', '+42'],
-      'signs are not checked'  => ['+-1-2+', '+-1-2+'],
-      'decimal point removed'  => ['3.14', '314'],
-      'comma removed'          => ['1,000', '1000'],
-      'scientific'             => ['1e5', '15'],
-      'surrounding spaces'     => [' 42 ', '42'],
-      'inner spaces'           => ['4 2', '42'],
-      'hex'                    => ['0x1A', '01'],
-      'currency'               => ['$ -1,234.50', '-123450'],
-      'text'                   => ['abc', ''],
-      'phone'                  => ['+1 (555) 010-9999', '+1555010-9999'],
-      'date'                   => ['2026-12-12', '2026-12-12'],
-      'en dash removed'        => ['1–2', '12'],
-      'unicode minus removed'  => ['−5', '5'],
-      'fullwidth removed'      => ['４２', ''],
-      'arabic-indic removed'   => ['٣', ''],
-      'emoji'                  => ['😷-1😷', '-1'],
-      'tabs and newlines'      => ["\t1\n2\r", '12'],
-      'invalid utf-8'          => ["4\xff2", '42'],
-      'empty'                  => ['', ''],
+      'already integer' => ['42', '42'],
+      'negative' => ['-42', '-42'],
+      'positive sign' => ['+42', '+42'],
+      'signs are not checked' => ['+-1-2+', '+-1-2+'],
+      'decimal point removed' => ['3.14', '314'],
+      'comma removed' => ['1,000', '1000'],
+      'scientific' => ['1e5', '15'],
+      'surrounding spaces' => [' 42 ', '42'],
+      'inner spaces' => ['4 2', '42'],
+      'hex' => ['0x1A', '01'],
+      'currency' => ['$ -1,234.50', '-123450'],
+      'text' => ['abc', ''],
+      'phone' => ['+1 (555) 010-9999', '+1555010-9999'],
+      'date' => ['2026-12-12', '2026-12-12'],
+      'en dash removed' => ['1–2', '12'],
+      'unicode minus removed' => ['−5', '5'],
+      'fullwidth removed' => ['４２', ''],
+      'arabic-indic removed' => ['٣', ''],
+      'emoji' => ['😷-1😷', '-1'],
+      'tabs and newlines' => ["\t1\n2\r", '12'],
+      'invalid utf-8' => ["4\xff2", '42'],
+      'empty' => ['', ''],
     ];
   }
 

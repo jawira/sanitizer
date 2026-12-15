@@ -8,6 +8,12 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @internal
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
+ */
 #[CoversClass(Title::class)]
 class TitleTest extends TestCase
 {
@@ -37,7 +43,7 @@ class TitleTest extends TestCase
       [null, false],
       [true, false],
       [false, false],
-      [array(), false],
+      [[], false],
     ];
   }
 
@@ -83,9 +89,9 @@ class TitleTest extends TestCase
   public static function preconditionProvider(): array
   {
     return [
-      'string'     => ['abc', true],
-      'int'        => [123, false],
-      'float'      => [123.456, false],
+      'string' => ['abc', true],
+      'int' => [123, false],
+      'float' => [123.456, false],
       'stringable' => [new Label('abc'), false],
     ];
   }
@@ -99,28 +105,28 @@ class TitleTest extends TestCase
   public static function filterEdgeCasesProvider(): array
   {
     return [
-      'single word'           => ['string', 'String'],
-      'mixed'                 => ['aBc1@3', 'Abc1@3'],
-      'single letters'        => ['A b C', 'A B C'],
-      'shouting'              => ['HELLO WORLD', 'Hello World'],
-      'sentence'              => ['Upper CASE and lowerCase Words WRITTEN', 'Upper Case And Lowercase Words Written'],
-      'already title'         => ['This Should Stay The Same', 'This Should Stay The Same'],
-      'hyphenated'            => ['jean-luc picard', 'Jean-Luc Picard'],
-      'underscore'            => ['snake_case', 'Snake_Case'],
-      'dot'                   => ['www.example.com', 'Www.example.com'],
-      'tabs and newlines'     => ["hello\tworld\nfoo", "Hello\tWorld\nFoo"],
-      'multiple spaces'       => ['a   b', 'A   B'],
-      'leading spaces'        => ['   bob', '   Bob'],
+      'single word' => ['string', 'String'],
+      'mixed' => ['aBc1@3', 'Abc1@3'],
+      'single letters' => ['A b C', 'A B C'],
+      'shouting' => ['HELLO WORLD', 'Hello World'],
+      'sentence' => ['Upper CASE and lowerCase Words WRITTEN', 'Upper Case And Lowercase Words Written'],
+      'already title' => ['This Should Stay The Same', 'This Should Stay The Same'],
+      'hyphenated' => ['jean-luc picard', 'Jean-Luc Picard'],
+      'underscore' => ['snake_case', 'Snake_Case'],
+      'dot' => ['www.example.com', 'Www.example.com'],
+      'tabs and newlines' => ["hello\tworld\nfoo", "Hello\tWorld\nFoo"],
+      'multiple spaces' => ['a   b', 'A   B'],
+      'leading spaces' => ['   bob', '   Bob'],
       'accented first letter' => ['élan vital', 'Élan Vital'],
-      'enye'                  => ['ñandú', 'Ñandú'],
-      'cyrillic'              => ['привет мир', 'Привет Мир'],
-      'greek'                 => ['γεια σας', 'Γεια Σας'],
-      'titlecase digraph'     => ['ǆemal', 'ǅemal'],
-      'fullwidth'             => ['ａｂｃ ｄｅｆ', 'Ａｂｃ Ｄｅｆ'],
-      'cjk unchanged'         => ['日本語 テキスト', '日本語 テキスト'],
-      'emoji first'           => ['😷 mask', '😷 Mask'],
-      'digits first'          => ['123 go', '123 Go'],
-      'empty'                 => ['', ''],
+      'enye' => ['ñandú', 'Ñandú'],
+      'cyrillic' => ['привет мир', 'Привет Мир'],
+      'greek' => ['γεια σας', 'Γεια Σας'],
+      'titlecase digraph' => ['ǆemal', 'ǅemal'],
+      'fullwidth' => ['ａｂｃ ｄｅｆ', 'Ａｂｃ Ｄｅｆ'],
+      'cjk unchanged' => ['日本語 テキスト', '日本語 テキスト'],
+      'emoji first' => ['😷 mask', '😷 Mask'],
+      'digits first' => ['123 go', '123 Go'],
+      'empty' => ['', ''],
     ];
   }
 }

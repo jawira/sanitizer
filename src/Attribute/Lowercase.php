@@ -4,12 +4,16 @@ namespace Jawira\Sanitizer\Attribute;
 
 use Attribute;
 use Override;
+
 use function assert;
 use function is_string;
 use function mb_strtolower;
 
 /**
- * @link https://jawira.github.io/sanitizer/Letter-case/Lowercase.html
+ * @see https://jawira.github.io/sanitizer/Letter-case/Lowercase.html
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
  */
 #[Attribute(Attribute::IS_REPEATABLE | Attribute::TARGET_PROPERTY)]
 class Lowercase implements CleanerInterface

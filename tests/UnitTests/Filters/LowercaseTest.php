@@ -8,6 +8,14 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+use function mb_strlen;
+
+/**
+ * @internal
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
+ */
 #[CoversClass(Lowercase::class)]
 class LowercaseTest extends TestCase
 {
@@ -37,7 +45,7 @@ class LowercaseTest extends TestCase
       [null, false],
       [true, false],
       [false, false],
-      [array(), false],
+      [[], false],
     ];
   }
 
@@ -76,9 +84,9 @@ class LowercaseTest extends TestCase
   public static function preconditionProvider(): array
   {
     return [
-      'string'     => ['ABC', true],
-      'int'        => [1, false],
-      'true'       => [true, false],
+      'string' => ['ABC', true],
+      'int' => [1, false],
+      'true' => [true, false],
       'stringable' => [new Label('ABC'), false],
     ];
   }
@@ -92,34 +100,34 @@ class LowercaseTest extends TestCase
   public static function filterEdgeCasesProvider(): array
   {
     return [
-      'ascii'                => ['string', 'string'],
-      'mixed'                => ['aBc1@3', 'abc1@3'],
-      'spaced'               => ['A b C', 'a b c'],
-      'shouting'             => ['HELLO WORLD!', 'hello world!'],
-      'camel case'           => ['camelCaseString', 'camelcasestring'],
-      'latin-1'              => ['ÀÉÎÕÜ', 'àéîõü'],
-      'umlaut'               => ['Ü', 'ü'],
-      'enye'                 => ['Ñ', 'ñ'],
+      'ascii' => ['string', 'string'],
+      'mixed' => ['aBc1@3', 'abc1@3'],
+      'spaced' => ['A b C', 'a b c'],
+      'shouting' => ['HELLO WORLD!', 'hello world!'],
+      'camel case' => ['camelCaseString', 'camelcasestring'],
+      'latin-1' => ['ÀÉÎÕÜ', 'àéîõü'],
+      'umlaut' => ['Ü', 'ü'],
+      'enye' => ['Ñ', 'ñ'],
       'umlaut, enye, digits' => ['ÜÑ123', 'üñ123'],
-      'nordic'               => ['ÆØÅ', 'æøå'],
-      'polish'               => ['ŁÓDŹ', 'łódź'],
-      'turkish dotless'      => ['I', 'i'],
-      'capital sharp s'      => ['ẞ', 'ß'],
-      'greek'                => ['ΑΒΓΔ', 'αβγδ'],
-      'cyrillic'             => ['ПРИВЕТ', 'привет'],
-      'armenian'             => ['ԲԱՐԵՎ', 'բարեվ'],
-      'georgian mtavruli'    => ['ᲒᲐᲛᲐᲠᲯᲝᲑᲐ', 'გამარჯობა'],
-      'fullwidth'            => ['ＡＢＣ', 'ａｂｃ'],
-      'titlecase digraph'    => ['ǅ', 'ǆ'],
-      'roman numerals'       => ['ⅫⅣ', 'ⅻⅳ'],
-      'circled letters'      => ['ⒶⒷ', 'ⓐⓑ'],
-      'already lowercase'    => ['ß', 'ß'],
-      'cjk unchanged'        => ['日本語', '日本語'],
-      'emoji unchanged'      => ['😷🐘', '😷🐘'],
-      'digits unchanged'     => ['0123456789', '0123456789'],
-      'symbols unchanged'    => ['!@#$%^&*()', '!@#$%^&*()'],
+      'nordic' => ['ÆØÅ', 'æøå'],
+      'polish' => ['ŁÓDŹ', 'łódź'],
+      'turkish dotless' => ['I', 'i'],
+      'capital sharp s' => ['ẞ', 'ß'],
+      'greek' => ['ΑΒΓΔ', 'αβγδ'],
+      'cyrillic' => ['ПРИВЕТ', 'привет'],
+      'armenian' => ['ԲԱՐԵՎ', 'բարեվ'],
+      'georgian mtavruli' => ['ᲒᲐᲛᲐᲠᲯᲝᲑᲐ', 'გამარჯობა'],
+      'fullwidth' => ['ＡＢＣ', 'ａｂｃ'],
+      'titlecase digraph' => ['ǅ', 'ǆ'],
+      'roman numerals' => ['ⅫⅣ', 'ⅻⅳ'],
+      'circled letters' => ['ⒶⒷ', 'ⓐⓑ'],
+      'already lowercase' => ['ß', 'ß'],
+      'cjk unchanged' => ['日本語', '日本語'],
+      'emoji unchanged' => ['😷🐘', '😷🐘'],
+      'digits unchanged' => ['0123456789', '0123456789'],
+      'symbols unchanged' => ['!@#$%^&*()', '!@#$%^&*()'],
       'whitespace unchanged' => [" \t\n\r", " \t\n\r"],
-      'empty'                => ['', ''],
+      'empty' => ['', ''],
     ];
   }
 

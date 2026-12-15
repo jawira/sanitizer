@@ -9,6 +9,12 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @internal
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
+ */
 #[CoversClass(EmptyStringToNull::class)]
 class EmptyStringToNullTest extends TestCase
 {
@@ -40,7 +46,7 @@ class EmptyStringToNullTest extends TestCase
       [null, false],
       [true, false],
       [false, false],
-      [array(), false],
+      [[], false],
     ];
   }
 
@@ -63,7 +69,6 @@ class EmptyStringToNullTest extends TestCase
     ];
   }
 
-
   #[DataProvider('notEmptyProvider')]
   public function testPreconditionIsFalseForEverythingButEmptyString(mixed $value): void
   {
@@ -79,25 +84,25 @@ class EmptyStringToNullTest extends TestCase
   public static function notEmptyProvider(): array
   {
     return [
-      'space'              => [' '],
-      'tab'                => ["\t"],
-      'newline'            => ["\n"],
-      'null byte'          => ["\0"],
-      'no-break space'     => ["\u{00A0}"],
-      'zero width space'   => ["\u{200B}"],
-      'bom'                => ["\u{FEFF}"],
-      'zero string'        => ['0'],
-      'false string'       => ['false'],
-      'null string'        => ['null'],
-      'quotes'             => ['""'],
-      'zero'               => [0],
-      'zero float'         => [0.0],
-      'false'              => [false],
-      'null'               => [null],
-      'empty array'        => [[]],
-      'array of empty'     => [['']],
-      'empty stringable'   => [new Label('')],
-      'enum'               => [Suit::Hearts],
+      'space' => [' '],
+      'tab' => ["\t"],
+      'newline' => ["\n"],
+      'null byte' => ["\0"],
+      'no-break space' => ["\u{00A0}"],
+      'zero width space' => ["\u{200B}"],
+      'bom' => ["\u{FEFF}"],
+      'zero string' => ['0'],
+      'false string' => ['false'],
+      'null string' => ['null'],
+      'quotes' => ['""'],
+      'zero' => [0],
+      'zero float' => [0.0],
+      'false' => [false],
+      'null' => [null],
+      'empty array' => [[]],
+      'array of empty' => [['']],
+      'empty stringable' => [new Label('')],
+      'enum' => [Suit::Hearts],
     ];
   }
 

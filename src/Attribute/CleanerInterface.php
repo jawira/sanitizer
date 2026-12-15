@@ -2,7 +2,10 @@
 
 namespace Jawira\Sanitizer\Attribute;
 
-
+/**
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
+ */
 interface CleanerInterface
 {
   /**

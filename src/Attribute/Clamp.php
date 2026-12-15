@@ -7,6 +7,7 @@ use DateTimeInterface;
 use Jawira\Sanitizer\Exceptions\FilterException;
 use Jawira\Sanitizer\Toolbox\Comparison;
 use Override;
+
 use function assert;
 use function is_float;
 use function is_nan;
@@ -19,20 +20,23 @@ use function is_object;
  *
  * Works with numbers, strings, and dates, see {@see Comparison::areComparable()}.
  *
- * @link https://jawira.github.io/sanitizer/Comparison/Clamp.html
+ * @see https://jawira.github.io/sanitizer/Comparison/Clamp.html
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
  */
 #[Attribute(Attribute::IS_REPEATABLE | Attribute::TARGET_PROPERTY)]
 class Clamp implements CleanerInterface
 {
   /**
-   * @param int|float|string|DateTimeInterface $min Lower bound.
-   * @param int|float|string|DateTimeInterface $max Upper bound.
+   * @param DateTimeInterface|float|int|string $min lower bound
+   * @param DateTimeInterface|float|int|string $max upper bound
    *
-   * @throws FilterException When bounds are NAN, of different kinds, or when `$min` is greater than `$max`.
+   * @throws FilterException when bounds are NAN, of different kinds, or when `$min` is greater than `$max`
    */
   public function __construct(
-    private int|float|string|DateTimeInterface $min,
-    private int|float|string|DateTimeInterface $max,
+    private DateTimeInterface|float|int|string $min,
+    private DateTimeInterface|float|int|string $max,
   ) {
     (is_float($min) && is_nan($min)) and throw new FilterException('Clamp min cannot be NAN.');
     (is_float($max) && is_nan($max)) and throw new FilterException('Clamp max cannot be NAN.');

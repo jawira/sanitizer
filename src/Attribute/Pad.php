@@ -7,6 +7,7 @@ use Jawira\Sanitizer\Enums\Side;
 use Jawira\Sanitizer\Exceptions\FilterException;
 use Jawira\Sanitizer\Toolbox\Unicode;
 use Override;
+
 use function grapheme_strlen;
 use function grapheme_substr;
 use function intdiv;
@@ -15,16 +16,19 @@ use function is_string;
 use function str_repeat;
 
 /**
- * @link https://jawira.github.io/sanitizer/Strings/Pad.html
+ * @see https://jawira.github.io/sanitizer/Strings/Pad.html
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
  */
 #[Attribute(Attribute::IS_REPEATABLE | Attribute::TARGET_PROPERTY)]
 class Pad implements CleanerInterface
 {
-  public function __construct(private int    $length,
-                              private string $padString = ' ',
-                              private Side   $side = Side::Right)
-  {
-  }
+  public function __construct(
+    private int $length,
+    private string $padString = ' ',
+    private Side $side = Side::Right
+  ) {}
 
   /**
    * Only strings can be padded.
@@ -52,9 +56,9 @@ class Pad implements CleanerInterface
   {
     is_string($value) or throw new FilterException('Pad value must be string');
 
-    $value     = Unicode::normalize($value, 'Pad value must be valid UTF-8.');
+    $value = Unicode::normalize($value, 'Pad value must be valid UTF-8.');
     $padString = Unicode::normalize($this->padString, 'Pad string must be valid UTF-8.');
-    $missing   = $this->length - $this->length($value);
+    $missing = $this->length - $this->length($value);
 
     if ($missing <= 0) {
       return $value;
@@ -63,11 +67,11 @@ class Pad implements CleanerInterface
     $this->length($padString) > 0 or throw new FilterException('Pad string must not be empty.');
 
     return match ($this->side) {
-      Side::Left => $this->repeat($padString, $missing) . $value,
-      Side::Right => $value . $this->repeat($padString, $missing),
+      Side::Left => $this->repeat($padString, $missing).$value,
+      Side::Right => $value.$this->repeat($padString, $missing),
       Side::Both => $this->repeat($padString, intdiv($missing, 2))
-                    . $value
-                    . $this->repeat($padString, $missing - intdiv($missing, 2)),
+                    .$value
+                    .$this->repeat($padString, $missing - intdiv($missing, 2)),
     };
   }
 
@@ -87,7 +91,7 @@ class Pad implements CleanerInterface
    */
   private function repeat(string $pad, int $graphemes): string
   {
-    $times    = intdiv($graphemes, $this->length($pad)) + 1;
+    $times = intdiv($graphemes, $this->length($pad)) + 1;
     $repeated = grapheme_substr(str_repeat($pad, $times), 0, $graphemes);
     is_string($repeated) or throw new FilterException('Unable to build padding.');
 

@@ -6,6 +6,7 @@ use Attribute;
 use DateTimeInterface;
 use Jawira\Sanitizer\Toolbox\Comparison;
 use Override;
+
 use function assert;
 use function is_object;
 
@@ -14,17 +15,18 @@ use function is_object;
  *
  * Works with numbers, strings, and dates, see {@see Comparison::areComparable()}.
  *
- * @link https://jawira.github.io/sanitizer/Comparison/AtLeast.html
+ * @see https://jawira.github.io/sanitizer/Comparison/AtLeast.html
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
  */
 #[Attribute(Attribute::IS_REPEATABLE | Attribute::TARGET_PROPERTY)]
 class AtLeast implements CleanerInterface
 {
   /**
-   * @param int|float|string|DateTimeInterface $number Lower bound.
+   * @param DateTimeInterface|float|int|string $number lower bound
    */
-  public function __construct(private int|float|string|DateTimeInterface $number = 0)
-  {
-  }
+  public function __construct(private DateTimeInterface|float|int|string $number = 0) {}
 
   /**
    * Value must be comparable to bound and less than bound.

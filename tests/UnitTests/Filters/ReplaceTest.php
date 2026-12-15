@@ -10,8 +10,15 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
+
 use function normalizer_is_normalized;
 
+/**
+ * @internal
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
+ */
 #[CoversClass(Replace::class)]
 #[UsesClass(Unicode::class)]
 class ReplaceTest extends TestCase
@@ -43,7 +50,7 @@ class ReplaceTest extends TestCase
       [null, false],
       [true, false],
       [false, false],
-      [array(), false],
+      [[], false],
     ];
   }
 
@@ -194,7 +201,7 @@ class ReplaceTest extends TestCase
       'parenthesis' => ['(', '[', 'f(x)', 'f[x)'],
       'brackets' => ['[]', '', 'list[]', 'list'],
       'braces' => ['{1}', '', 'a{1}', 'a'],
-      'backslash' => ['\\', '/', 'C:\\dir\\file', 'C:/dir/file'],
+      'backslash' => ['\\', '/', 'C:\dir\file', 'C:/dir/file'],
       'delimiter' => ['#', '-', 'a#b#c', 'a-b-c'],
       'slash' => ['/', '-', '2026/12/12', '2026-12-12'],
       'dot star' => ['.*', '', 'abc.*', 'abc'],
@@ -253,12 +260,12 @@ class ReplaceTest extends TestCase
   public static function normalizationProvider(): array
   {
     return [
-      'nfc search, nfd value'           => ["\u{E9}", 'E', true, "cafe\u{301}", 'cafE'],
-      'nfd search, nfc value'           => ["e\u{301}", 'E', true, "caf\u{E9}", 'cafE'],
-      'nfd replace becomes nfc'         => ['e', "e\u{301}", true, 'cafe', "caf\u{E9}"],
+      'nfc search, nfd value' => ["\u{E9}", 'E', true, "cafe\u{301}", 'cafE'],
+      'nfd search, nfc value' => ["e\u{301}", 'E', true, "caf\u{E9}", 'cafE'],
+      'nfd replace becomes nfc' => ['e', "e\u{301}", true, 'cafe', "caf\u{E9}"],
       'no match, nfd value becomes nfc' => ['x', 'y', true, "cafe\u{301}", "caf\u{E9}"],
-      'case insensitive across forms'   => ["\u{E9}", 'x', false, "CAFE\u{301}", 'CAFx'],
-      'hangul jamo'                     => ["\u{AC00}", 'x', true, "\u{1100}\u{1161}", 'x'],
+      'case insensitive across forms' => ["\u{E9}", 'x', false, "CAFE\u{301}", 'CAFx'],
+      'hangul jamo' => ["\u{AC00}", 'x', true, "\u{1100}\u{1161}", 'x'],
     ];
   }
 

@@ -6,11 +6,15 @@ use Override;
 use ReflectionAttribute;
 use ReflectionClass;
 use ReflectionProperty;
+
 use function array_map;
 use function assert;
 
 /**
  * Sanitizer service.
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
  */
 class Sanitizer implements SanitizerInterface
 {
@@ -18,12 +22,12 @@ class Sanitizer implements SanitizerInterface
   public function sanitize(object $object): void
   {
     $reflectionClass = new ReflectionClass($object);
-    $mapper = fn(ReflectionProperty $reflectionProperty): bool => $this->sanitizeProperty($object, $reflectionProperty);
+    $mapper = fn (ReflectionProperty $reflectionProperty): bool => $this->sanitizeProperty($object, $reflectionProperty);
     array_map($mapper, $reflectionClass->getProperties());
   }
 
   /**
-   * @return bool Return value is useless but required by `array_map` function.
+   * @return bool return value is useless but required by `array_map` function
    */
   private function sanitizeProperty(object $object, ReflectionProperty $reflectionProperty): bool
   {
@@ -42,7 +46,7 @@ class Sanitizer implements SanitizerInterface
   }
 
   /**
-   * @return bool Return value is useless but required by `array_map` function.
+   * @return bool return value is useless but required by `array_map` function
    */
   private function applyFilter(object $object, ReflectionProperty $reflectionProperty, Attribute\CleanerInterface $filter): bool
   {

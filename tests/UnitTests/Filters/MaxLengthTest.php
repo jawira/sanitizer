@@ -11,8 +11,19 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 
+use function grapheme_strlen;
+use function mb_check_encoding;
+use function mb_strlen;
+use function str_starts_with;
+use function strlen;
+
 /**
  * @see https://www.kermitproject.org/utf8.html
+ *
+ * @internal
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
  */
 #[CoversClass(MaxLength::class)]
 class MaxLengthTest extends TestCase
@@ -41,7 +52,7 @@ class MaxLengthTest extends TestCase
       [null, false],
       [true, false],
       [false, false],
-      [array(), false],
+      [[], false],
       [new stdClass(), false],
     ];
   }
@@ -175,8 +186,8 @@ class MaxLengthTest extends TestCase
   public static function preconditionProvider(): array
   {
     return [
-      'string'     => ['abcdef', true],
-      'int'        => [123456, false],
+      'string' => ['abcdef', true],
+      'int' => [123456, false],
       'stringable' => [new Label('abcdef'), false],
     ];
   }
@@ -198,28 +209,28 @@ class MaxLengthTest extends TestCase
     $family = '👨‍👩‍👧';           // man ZWJ woman ZWJ girl
 
     return [
-      'bytes do not split a character'         => ['é', 1, LengthMode::Bytes, ''],
-      'bytes keep whole character'             => ['é', 2, LengthMode::Bytes, 'é'],
-      'bytes, 4-byte emoji'                    => ['😷😷', 5, LengthMode::Bytes, '😷'],
-      'characters split combining sequence'    => [$decomposed, 1, LengthMode::Characters, 'e'],
-      'graphemes keep combining sequence'      => [$decomposed, 1, LengthMode::Graphemes, $decomposed],
-      'characters split zwj sequence'          => [$family, 1, LengthMode::Characters, '👨'],
-      'graphemes keep zwj sequence'            => [$family, 1, LengthMode::Graphemes, $family],
-      'graphemes, skin tone'                   => ['👍🏽👍🏽', 1, LengthMode::Graphemes, '👍🏽'],
-      'characters, skin tone split'            => ['👍🏽👍🏽', 1, LengthMode::Characters, '👍'],
-      'graphemes, hangul jamo'                 => ["\u{1100}\u{1161}\u{11A8}x", 1, LengthMode::Graphemes, "\u{1100}\u{1161}\u{11A8}"],
-      'characters, crlf'                       => ["\r\nabc", 1, LengthMode::Characters, "\r"],
-      'graphemes, crlf is one grapheme'        => ["\r\nabc", 1, LengthMode::Graphemes, "\r\n"],
-      'negative bytes'                         => ['abcdef', -2, LengthMode::Bytes, 'ef'],
-      'negative characters'                    => ['ñandú', -2, LengthMode::Characters, 'dú'],
-      'negative graphemes'                     => ["ab$decomposed", -1, LengthMode::Graphemes, $decomposed],
-      'zero, bytes'                            => ['abc', 0, LengthMode::Bytes, ''],
-      'zero, graphemes'                        => ['abc', 0, LengthMode::Graphemes, ''],
-      'exact length kept'                      => ['abc', 3, LengthMode::Characters, 'abc'],
-      'exact negative length kept'             => ['abc', -3, LengthMode::Characters, 'abc'],
-      'empty string, bytes'                    => ['', 5, LengthMode::Bytes, ''],
-      'empty string, graphemes'                => ['', 5, LengthMode::Graphemes, ''],
-      'username limit'                         => ['a_very_long_username', 8, LengthMode::Characters, 'a_very_l'],
+      'bytes do not split a character' => ['é', 1, LengthMode::Bytes, ''],
+      'bytes keep whole character' => ['é', 2, LengthMode::Bytes, 'é'],
+      'bytes, 4-byte emoji' => ['😷😷', 5, LengthMode::Bytes, '😷'],
+      'characters split combining sequence' => [$decomposed, 1, LengthMode::Characters, 'e'],
+      'graphemes keep combining sequence' => [$decomposed, 1, LengthMode::Graphemes, $decomposed],
+      'characters split zwj sequence' => [$family, 1, LengthMode::Characters, '👨'],
+      'graphemes keep zwj sequence' => [$family, 1, LengthMode::Graphemes, $family],
+      'graphemes, skin tone' => ['👍🏽👍🏽', 1, LengthMode::Graphemes, '👍🏽'],
+      'characters, skin tone split' => ['👍🏽👍🏽', 1, LengthMode::Characters, '👍'],
+      'graphemes, hangul jamo' => ["\u{1100}\u{1161}\u{11A8}x", 1, LengthMode::Graphemes, "\u{1100}\u{1161}\u{11A8}"],
+      'characters, crlf' => ["\r\nabc", 1, LengthMode::Characters, "\r"],
+      'graphemes, crlf is one grapheme' => ["\r\nabc", 1, LengthMode::Graphemes, "\r\n"],
+      'negative bytes' => ['abcdef', -2, LengthMode::Bytes, 'ef'],
+      'negative characters' => ['ñandú', -2, LengthMode::Characters, 'dú'],
+      'negative graphemes' => ["ab{$decomposed}", -1, LengthMode::Graphemes, $decomposed],
+      'zero, bytes' => ['abc', 0, LengthMode::Bytes, ''],
+      'zero, graphemes' => ['abc', 0, LengthMode::Graphemes, ''],
+      'exact length kept' => ['abc', 3, LengthMode::Characters, 'abc'],
+      'exact negative length kept' => ['abc', -3, LengthMode::Characters, 'abc'],
+      'empty string, bytes' => ['', 5, LengthMode::Bytes, ''],
+      'empty string, graphemes' => ['', 5, LengthMode::Graphemes, ''],
+      'username limit' => ['a_very_long_username', 8, LengthMode::Characters, 'a_very_l'],
     ];
   }
 
@@ -236,7 +247,7 @@ class MaxLengthTest extends TestCase
   {
     foreach (LengthMode::cases() as $mode) {
       $result = (new MaxLength($length, $mode))->filter($value);
-      $this->assertTrue(str_starts_with($value, $result), "'$result' must be a prefix of '$value' ({$mode->value}).");
+      $this->assertTrue(str_starts_with($value, $result), "'{$result}' must be a prefix of '{$value}' ({$mode->value}).");
     }
   }
 
@@ -252,7 +263,7 @@ class MaxLengthTest extends TestCase
     $samples = ['ascii' => 'Hello world', 'latin' => 'Ñandú café', 'cjk' => '日本語のテキスト', 'emoji' => '😷🐘👨‍👩‍👧🇧🇪'];
     foreach ($samples as $name => $sample) {
       foreach ([1, 2, 3, 5, 8, 13] as $length) {
-        $data["$name, $length"] = [$sample, $length];
+        $data["{$name}, {$length}"] = [$sample, $length];
       }
     }
 
