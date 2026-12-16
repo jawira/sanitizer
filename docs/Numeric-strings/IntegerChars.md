@@ -32,23 +32,17 @@ No parameters.
 
 Only allow `0-9`, `+`, `-` characters.
 
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class User {
-  #[Filter\IntegerChars]
-  public string $age;
-}
-```
-
-```php
-"13 year" → "13"
-"+51 yo" → "+51"
-"--7--" → "--7--"
-```
+| Attribute         | Input       | Output    |
+|-------------------|-------------|-----------|
+| `#[IntegerChars]` | `"13 year"` | `"13"`    |
+| `#[IntegerChars]` | `"+51 yo"`  | `"+51"`   |
+| `#[IntegerChars]` | `"--7--"`   | `"--7--"` |
+| `#[IntegerChars]` | `13`        | `13`      |
+| `#[IntegerChars]` | `null`      | `null`    |
 
 ## See also
 
-* [FloatChars](FloatChars.md) - Remove all characters except `0-9`, `+`, `-`, `.`
-and optionally `,`, `e`, and `E`.
+* [FloatChars](FloatChars.md) - Remove all characters except `0-9`, `+`, `-`,
+  `.`
+  and optionally `,`, `e`, and `E`.
 * [Digits](Digits.md) - Remove all characters except digits.

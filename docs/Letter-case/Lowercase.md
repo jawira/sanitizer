@@ -23,22 +23,16 @@ No parameters.
 
 Convert string to lowercase letters.
 
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class Article {
-  #[Filter\Lowercase]
-  public string $keywords;
-}
-```
-
-```php
-"HELLO" → "hello"
-"Foo Bar" → "foo bar"
-"Γεια σας" → "γεια σας"
-```
+| Attribute      | Input        | Output       |
+|----------------|--------------|--------------|
+| `#[Lowercase]` | `"HELLO"`    | `"hello"`    |
+| `#[Lowercase]` | `"Foo Bar"`  | `"foo bar"`  |
+| `#[Lowercase]` | `"Γεια σας"` | `"γεια σας"` |
+| `#[Lowercase]` | `"hello"`    | `"hello"`    |
+| `#[Lowercase]` | `null`       | `null`       |
 
 ## See also
 
-* [Title](Title.md) - Converts the first letter of each word to uppercase and leaves the others as lowercase.
+* [Title](Title.md) - Converts the first letter of each word to uppercase and
+  leaves the others as lowercase.
 * [Uppercase](Uppercase.md) - Make a _string_ uppercase.

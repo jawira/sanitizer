@@ -38,61 +38,21 @@ Use enum <code>\Jawira\Sanitizer\Enums\Side</code> to specify trim behaviour.<br
 
 ## Examples
 
-Remove spaces from the beginning and end of string:
+By default whitespace is removed from both sides. Use `side` to trim only one
+side, and `characters` to remove other characters.
 
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class User {
-    #[Filter\Trim]
-    public string $name;
-}
-```
-
-```php
-"Paul    " → "Paul"
-"  Paul  " → "Paul"
-"    Paul" → "Paul"
-"\t\tPaul" → "Paul"
-"Paul\r\n" → "Paul"
-```
-
-Remove spaces at the end of the string:
-
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-use Jawira\Sanitizer\Enums\Side;
-
-class User {
-    #[Filter\Trim(side: Side::Right)]
-    public string $name;
-}
-```
-
-```php
-"Paul    " → "Paul"
-"  Paul  " → "  Paul"
-"    Paul" → "    Paul"
-"\t\tPaul" → "\t\tPaul"
-"Paul\r\n" → "Paul"
-```
-
-Remove plus and minus signs at the beginning of the string:
-
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-use Jawira\Sanitizer\Enums\Side;
-
-class User {
-    #[Filter\Trim(characters: '+-', side: Side::Left)]
-    public string $name;
-}
-```
-
-```php
-"    Paul    " → "    Paul    "
-"-+-+Paul+-+-" → "Paul+-+-"
-```
+| Attribute | Input | Output |
+|---|---|---|
+| `#[Trim]` | `" Paul "` | `"Paul"` |
+| `#[Trim]` | `"\t\tPaul"` | `"Paul"` |
+| `#[Trim]` | `"Paul\r\n"` | `"Paul"` |
+| `#[Trim]` | `"Paul"` | `"Paul"` |
+| `#[Trim]` | `null` | `null` |
+| `#[Trim(side: Side::Right)]` | `" Paul "` | `" Paul"` |
+| `#[Trim(side: Side::Right)]` | `"\t\tPaul"` | `"\t\tPaul"` |
+| `#[Trim(side: Side::Right)]` | `"Paul\r\n"` | `"Paul"` |
+| `#[Trim(characters: '+-', side: Side::Left)]` | `"-+-+Paul+-+-"` | `"Paul+-+-"` |
+| `#[Trim(characters: '+-', side: Side::Left)]` | `" Paul "` | `" Paul "` |
 
 ## See also
 

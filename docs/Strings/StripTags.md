@@ -27,38 +27,17 @@ Default value is empty array.
 
 ## Examples
 
-Strip all html tags.
+Strip all HTML tags, except those listed in `allowedTags`.
 
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class Article {
-  #[Filter\StripTags]
-  public string $content;
-}
-```
-
-```php
-"Foo<br>Bar" → "FooBar"
-"<p>Hello <strong>John</strong></p>" → "Hello John"
-"Foo <!-- comment --> Bar" → "Foo  Bar"
-```
-
-Strip all html tags but `<br>` and `<p>` tags.
-
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class Article {
-  #[Filter\StripTags(allowedTags: ['br', 'p'])]
-  public string $content;
-}
-```
-
-```php
-"Foo<br>Bar" → "Foo<br>Bar"
-"<p>Hello <strong>John</strong></p>" → "<p>Hello John</p>"
-```
+| Attribute | Input | Output |
+|---|---|---|
+| `#[StripTags]` | `"Foo<br>Bar"` | `"FooBar"` |
+| `#[StripTags]` | `"<p>Hello <strong>John</strong></p>"` | `"Hello John"` |
+| `#[StripTags]` | `"Foo<!-- comment -->Bar"` | `"FooBar"` |
+| `#[StripTags]` | `"Hello John"` | `"Hello John"` |
+| `#[StripTags]` | `null` | `null` |
+| `#[StripTags(allowedTags: ['br', 'p'])]` | `"Foo<br>Bar"` | `"Foo<br>Bar"` |
+| `#[StripTags(allowedTags: ['br', 'p'])]` | `"<p>Hello <strong>John</strong></p>"` | `"<p>Hello John</p>"` |
 
 ## See also
 

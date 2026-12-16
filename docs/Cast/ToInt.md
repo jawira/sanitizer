@@ -7,11 +7,12 @@ Empty arrays return _0_, non-empty arrays return _1_.
 ToInt only works with `null`, `bool`, `float`, `string`, `array`, any other type
 is ignored.
 
-> [!WARNING]
-> Floats outside the integer range (e.g. `4.2E+20`), as well as `NAN` and
-> `INF`, are not representable as _integer_. The result of the cast is
-> undefined and platform dependent. Since PHP 8.5 this cast also triggers a
-> warning: _The float 4.2E+20 is not representable as an int, cast occurred_.
+!!! warning
+
+    Floats outside the integer range (e.g. `4.2E+20`), as well as `NAN` and
+    `INF`, are not representable as _integer_. The result of the cast is
+    undefined and platform dependent. Since PHP 8.5 this cast also triggers a
+    warning: _The float 4.2E+20 is not representable as an int, cast occurred_.
 
 ## Basic usage
 
@@ -43,65 +44,29 @@ If the string starts with:</p>
 
 ## Examples
 
-Cast value to integer.
+Cast value to integer. When value is a string, use `base` to cast binary, octal,
+or hexadecimal strings, or set it to _0_ to detect the base from the prefix.
 
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class Product {
-  #[Filter\ToInt]
-  public $quantity;
-}
-```
-
-```php
-null → 0
-true → 1
-false → 0
-450 → 450
-8.0 → 8
-8.1 → 8
-"15" → 15
-"-15" → -15
-"70.99" → 70
-"-70.99" → -70
-"5e3" → 5000
-[] → 0
-['foo', 'bar'] → 1
-```
-
-Cast binary string to integer.
-
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class Product {
-  #[Filter\ToInt(base: 2)]
-  public $quantity;
-}
-```
-
-```php
-"10011" → 19
-"0b10011" → 19
-```
-
-Detect string base.
-
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class Product {
-  #[Filter\ToInt(base: 0)]
-  public $quantity;
-}
-```
-
-```php
-"0b10011" → 19
-"0x1A" → 26
-"077" → 63
-```
+| Attribute           | Input            | Output |
+|---------------------|------------------|--------|
+| `#[ToInt]`          | `null`           | `0`    |
+| `#[ToInt]`          | `true`           | `1`    |
+| `#[ToInt]`          | `false`          | `0`    |
+| `#[ToInt]`          | `8.0`            | `8`    |
+| `#[ToInt]`          | `8.1`            | `8`    |
+| `#[ToInt]`          | `"15"`           | `15`   |
+| `#[ToInt]`          | `"-15"`          | `-15`  |
+| `#[ToInt]`          | `"70.99"`        | `70`   |
+| `#[ToInt]`          | `"-70.99"`       | `-70`  |
+| `#[ToInt]`          | `"5e3"`          | `5000` |
+| `#[ToInt]`          | `[]`             | `0`    |
+| `#[ToInt]`          | `['foo', 'bar']` | `1`    |
+| `#[ToInt]`          | `450`            | `450`  |
+| `#[ToInt(base: 2)]` | `"10011"`        | `19`   |
+| `#[ToInt(base: 2)]` | `"0b10011"`      | `19`   |
+| `#[ToInt(base: 0)]` | `"0b10011"`      | `19`   |
+| `#[ToInt(base: 0)]` | `"0x1A"`         | `26`   |
+| `#[ToInt(base: 0)]` | `"077"`          | `63`   |
 
 ## See also
 

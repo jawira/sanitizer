@@ -53,77 +53,29 @@ Default value is <em>0</em>.
 
 ## Examples
 
-Ensure the number is negative or zero.
+Without parameters, the number must be negative or zero.
 
-```php
-use Jawira\Sanitizer\Attribute as Filter;
+* Strings are compared byte by byte, therefore uppercase letters come before
+  lowercase letters. Numeric strings are compared as numbers.
+* Dates are set using `new` in the attribute.
 
-class Submarine {
-  #[Filter\AtMost]
-  public int|float $depth;
-}
-```
-
-```php
-50 → 0
-36 → 0
-10 → 0
--5 → -5
--500.45 → -500.45
-```
-
-Value cannot be greater than 20.
-
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class Building {
-  #[Filter\AtMost(number: 20)]
-  public int $levels;
-}
-```
-
-```php
-50 → 20
-36 → 20
-10 → 10
-0 → 0
--2 → -2
-```
-
-Strings are compared byte by byte, therefore uppercase letters come before
-lowercase letters. Numeric strings are compared as numbers.
-
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class Exam {
-  #[Filter\AtMost('D')]
-  public string $grade;
-}
-```
-
-```php
-"F" → "D"
-"C" → "C"
-"a" → "D"
-```
-
-Dates are set using `new` in the attribute.
-
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class Booking {
-  #[Filter\AtMost(new DateTimeImmutable('2026-12-31'))]
-  public DateTimeInterface $date;
-}
-```
-
-```php
-new DateTime('2027-03-03') → DateTimeImmutable('2026-12-31')
-new DateTime('2026-03-15') → DateTime('2026-03-15')
-```
+| Attribute | Input | Output |
+|---|---|---|
+| `#[AtMost]` | `50` | `0` |
+| `#[AtMost]` | `-5` | `-5` |
+| `#[AtMost]` | `-500.45` | `-500.45` |
+| `#[AtMost(number: 20)]` | `50` | `20` |
+| `#[AtMost(number: 20)]` | `36` | `20` |
+| `#[AtMost(number: 20)]` | `10` | `10` |
+| `#[AtMost(number: 20)]` | `0` | `0` |
+| `#[AtMost(number: 20)]` | `-2` | `-2` |
+| `#[AtMost(number: 20)]` | `"50"` | `"50"` |
+| `#[AtMost(number: 20)]` | `null` | `null` |
+| `#[AtMost('D')]` | `"F"` | `"D"` |
+| `#[AtMost('D')]` | `"C"` | `"C"` |
+| `#[AtMost('D')]` | `"a"` | `"D"` |
+| `#[AtMost(new DateTimeImmutable('2026-12-31'))]` | `new DateTime('2027-03-03')` | `new DateTimeImmutable('2026-12-31')` |
+| `#[AtMost(new DateTimeImmutable('2026-12-31'))]` | `new DateTime('2026-03-15')` | `new DateTime('2026-03-15')` |
 
 ## See also
 

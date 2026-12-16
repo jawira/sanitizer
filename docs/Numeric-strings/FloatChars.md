@@ -42,63 +42,31 @@ Default value is <em>false</em>.
 
 ## Examples
 
-Only allow `0-9`, `+`, `-` and `.` characters.
+By default, only `0-9`, `+`, `-` and `.` characters are allowed. Use parameters
+to also allow the thousand separator `,` or the scientific notation characters
+`e` and `E`.
 
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class Car {
-  #[Filter\FloatChars]
-  public string $odometer;
-}
-```
-
-```php
-"152"     → "152"
-"-21"     → "-21"
-" +13.5 " → "+13.5"
-"437.50X" → "437.50"
-"Foo Bar" → ""
-"-654-.-546-" → "-654-.-546-"
-```
-
-Only allow `0-9`, `+`, `-`, `.`, and thousand separator `,`.
-
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class Car {
-  #[Filter\FloatChars(allowThousand: true)]
-  public string $odometer;
-}
-```
-
-```php
-"45,452.3"  → "45,452.3"
-"-3,500.50" → "-3,500.50"
-"Foo Bar"   → ""
-"-654,.,546-" → "-654,.,546-"
-```
-
-Only allow `0-9`, `+`, `-`, `.`, and scientific notation characters `e`, `E`.
-
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class Car {
-  #[Filter\FloatChars(allowScientific: true)]
-  public string $odometer;
-}
-```
-
-```php
-"15e6"     → "15e6"
-"173E-5"     → "173E-5"
-"Foo 33 Bar" → "33"
-"-+E123..." → "-+E123..."
-```
+| Attribute                              | Input           | Output          |
+|----------------------------------------|-----------------|-----------------|
+| `#[FloatChars]`                        | `" +13.5 "`     | `"+13.5"`       |
+| `#[FloatChars]`                        | `"437.50X"`     | `"437.50"`      |
+| `#[FloatChars]`                        | `"45,452.3"`    | `"45452.3"`     |
+| `#[FloatChars]`                        | `"15e6"`        | `"156"`         |
+| `#[FloatChars]`                        | `"Foo Bar"`     | `""`            |
+| `#[FloatChars]`                        | `"152"`         | `"152"`         |
+| `#[FloatChars]`                        | `"-21"`         | `"-21"`         |
+| `#[FloatChars]`                        | `"-654-.-546-"` | `"-654-.-546-"` |
+| `#[FloatChars]`                        | `13.5`          | `13.5`          |
+| `#[FloatChars(allowThousand: true)]`   | `"45,452.3"`    | `"45,452.3"`    |
+| `#[FloatChars(allowThousand: true)]`   | `"-3,500.50"`   | `"-3,500.50"`   |
+| `#[FloatChars(allowThousand: true)]`   | `"Foo Bar"`     | `""`            |
+| `#[FloatChars(allowThousand: true)]`   | `"-654,.,546-"` | `"-654,.,546-"` |
+| `#[FloatChars(allowScientific: true)]` | `"15e6"`        | `"15e6"`        |
+| `#[FloatChars(allowScientific: true)]` | `"173E-5"`      | `"173E-5"`      |
+| `#[FloatChars(allowScientific: true)]` | `"Foo 33 Bar"`  | `"33"`          |
+| `#[FloatChars(allowScientific: true)]` | `"-+E123..."`   | `"-+E123..."`   |
 
 ## See also
 
-* [IntegerChars](IntegerChars.md) - Remove all characters except `0-9`, `+`, `-`.
-
+* [IntegerChars](IntegerChars.md) - Remove all characters except `0-9`, `+`,
+  `-`.

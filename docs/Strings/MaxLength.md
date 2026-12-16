@@ -40,73 +40,22 @@ Use enum <code>\Jawira\Sanitizer\Enums\LengthMode</code> to define how to measur
 
 ## Examples
 
-Limit the length of string to 5 characters.
+Use a negative length to keep the end of the string. Use `LengthMode::Graphemes`
+to keep emoji and accented letters whole: the family emoji below is a single
+grapheme, but it is made of several characters joined by `\u{200D}`.
 
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class Project {
-  #[Filter\MaxLength(5)]
-  public string $name;
-}
-```
-
-```php
-"CPU-486"   → "CPU-4"
-"しょうぼうし" → "しょうぼう"
-```
-
-Limit the length of string to the last 3 characters.
-
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class Project {
-  #[Filter\MaxLength(-3)]
-  public string $name;
-}
-```
-
-```php
-"CPU-486"   → "486"
-"しょうぼうし" → "ぼうし"
-```
-
-The string must be 3 bytes in size.
-
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-use Jawira\Sanitizer\Enums\LengthMode;
-
-class Project {
-  #[Filter\MaxLength(3, LengthMode::Bytes)]
-  public string $name;
-}
-```
-
-```php
-"CPU-486"   → "CPU"
-"しょうぼうし" → "し"
-```
-
-Measure in graphemes to keep emoji and accented letters whole.
-
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-use Jawira\Sanitizer\Enums\LengthMode;
-
-class Project {
-  #[Filter\MaxLength(1, LengthMode::Graphemes)]
-  public string $icon;
-}
-```
-
-```php
-"👨‍👩‍👧 family" → "👨‍👩‍👧"
-```
-
-With the default `LengthMode::Characters` the same value becomes `"👨"`,
-because this emoji is made of several characters.
+| Attribute | Input | Output |
+|---|---|---|
+| `#[MaxLength(5)]` | `"CPU-486"` | `"CPU-4"` |
+| `#[MaxLength(5)]` | `"しょうぼうし"` | `"しょうぼう"` |
+| `#[MaxLength(5)]` | `"CPU"` | `"CPU"` |
+| `#[MaxLength(5)]` | `123456` | `123456` |
+| `#[MaxLength(-3)]` | `"CPU-486"` | `"486"` |
+| `#[MaxLength(-3)]` | `"しょうぼうし"` | `"ぼうし"` |
+| `#[MaxLength(3, LengthMode::Bytes)]` | `"CPU-486"` | `"CPU"` |
+| `#[MaxLength(3, LengthMode::Bytes)]` | `"しょうぼうし"` | `"し"` |
+| `#[MaxLength(1, LengthMode::Characters)]` | `"👨\u{200D}👩\u{200D}👧 family"` | `"👨"` |
+| `#[MaxLength(1, LengthMode::Graphemes)]` | `"👨\u{200D}👩\u{200D}👧 family"` | `"👨\u{200D}👩\u{200D}👧"` |
 
 ## See also
 
