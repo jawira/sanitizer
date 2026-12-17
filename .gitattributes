@@ -18,6 +18,17 @@
 /phpunit.xml			export-ignore
 /psalm.xml				export-ignore
 
-*.php	text	eol=lf	diff=php
-*.md	text	eol=lf
-*.json	text	eol=lf
+# Linux
+*	text=auto eol=lf
+
+# Windows
+*.bat	text eol=crlf
+*.cmd	text eol=crlf
+
+# Binary
+*.phar	binary
+*.png	binary
+*.jpg	binary
+*.gif	binary
+*.pdf	binary
+*.zip	binary

@@ -21,24 +21,17 @@ No parameters.
 
 ## Examples
 
-Absolute value:
+Absolute value, numeric strings are left untouched.
 
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class User {
-  #[Filter\Absolute]
-  public int|float $age;
-}
-```
-
-```php
-10 → 10
--5 → 5
-3.14 → 3.14
--1.5 → 1.5
-```
+| Attribute     | Input  | Output |
+|---------------|--------|--------|
+| `#[Absolute]` | `-5`   | `5`    |
+| `#[Absolute]` | `-1.5` | `1.5`  |
+| `#[Absolute]` | `10`   | `10`   |
+| `#[Absolute]` | `3.14` | `3.14` |
+| `#[Absolute]` | `"-5"` | `"-5"` |
+| `#[Absolute]` | `null` | `null` |
 
 ## See also
 
--
+\-

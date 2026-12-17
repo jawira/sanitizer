@@ -68,77 +68,32 @@ equal than <code>min</code>.
 
 ## Examples
 
-Value must be a percentage.
+Values outside the bounds are replaced by the nearest bound, any other value is
+left untouched.
 
-```php
-use Jawira\Sanitizer\Attribute as Filter;
+* Strings are compared byte by byte, therefore uppercase letters come before
+  lowercase letters. Numeric strings are compared as numbers.
+* Dates are set using `new` in the attribute.
 
-class Battery {
-  #[Filter\Clamp(min: 0, max: 100)]
-  public int|float $charge;
-}
-```
-
-```php
--5 → 0
-0 → 0
-42.5 → 42.5
-100 → 100
-150 → 100
-```
-
-Value must be between _-273.15_ and _1000_.
-
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class Chemical {
-  #[Filter\Clamp(min: -273.15, max: 1000)]
-  public int|float $temperature;
-}
-```
-
-```php
--3000 → -273.15
-53 → 53
-5000 → 1000
-```
-
-Strings are compared byte by byte, therefore uppercase letters come before
-lowercase letters. Numeric strings are compared as numbers.
-
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class Exam {
-  #[Filter\Clamp('A', 'D')]
-  public string $grade;
-}
-```
-
-```php
-"A" → "A"
-"C" → "C"
-"F" → "D"
-"a" → "D"
-```
-
-Dates are set using `new` in the attribute.
-
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class Booking {
-  #[Filter\Clamp(new DateTimeImmutable('2026-01-01'), new DateTimeImmutable('2026-12-31'))]
-  public DateTimeInterface $date;
-}
-```
-
-```php
-new DateTime('2025-06-01') → DateTimeImmutable('2026-01-01')
-new DateTime('2026-03-15') → DateTime('2026-03-15')
-new DateTime('2027-03-03') → DateTimeImmutable('2026-12-31')
-```
+| Attribute                                                                            | Input                        | Output                                |
+|--------------------------------------------------------------------------------------|------------------------------|---------------------------------------|
+| `#[Clamp(min: 0, max: 100)]`                                                         | `-5`                         | `0`                                   |
+| `#[Clamp(min: 0, max: 100)]`                                                         | `150`                        | `100`                                 |
+| `#[Clamp(min: 0, max: 100)]`                                                         | `0`                          | `0`                                   |
+| `#[Clamp(min: 0, max: 100)]`                                                         | `42.5`                       | `42.5`                                |
+| `#[Clamp(min: 0, max: 100)]`                                                         | `100`                        | `100`                                 |
+| `#[Clamp(min: 0, max: 100)]`                                                         | `"150"`                      | `"150"`                               |
+| `#[Clamp(min: 0, max: 100)]`                                                         | `null`                       | `null`                                |
+| `#[Clamp(min: -273.15, max: 1000)]`                                                  | `-3000`                      | `-273.15`                             |
+| `#[Clamp(min: -273.15, max: 1000)]`                                                  | `53`                         | `53`                                  |
+| `#[Clamp(min: -273.15, max: 1000)]`                                                  | `5000`                       | `1000`                                |
+| `#[Clamp('A', 'D')]`                                                                 | `"A"`                        | `"A"`                                 |
+| `#[Clamp('A', 'D')]`                                                                 | `"C"`                        | `"C"`                                 |
+| `#[Clamp('A', 'D')]`                                                                 | `"F"`                        | `"D"`                                 |
+| `#[Clamp('A', 'D')]`                                                                 | `"a"`                        | `"D"`                                 |
+| `#[Clamp(new DateTimeImmutable('2026-01-01'), new DateTimeImmutable('2026-12-31'))]` | `new DateTime('2025-06-01')` | `new DateTimeImmutable('2026-01-01')` |
+| `#[Clamp(new DateTimeImmutable('2026-01-01'), new DateTimeImmutable('2026-12-31'))]` | `new DateTime('2026-03-15')` | `new DateTime('2026-03-15')`          |
+| `#[Clamp(new DateTimeImmutable('2026-01-01'), new DateTimeImmutable('2026-12-31'))]` | `new DateTime('2027-03-03')` | `new DateTimeImmutable('2026-12-31')` |
 
 ## See also
 

@@ -37,76 +37,29 @@ class User {
 <dd>The replacement string.</dd>
 <dt><em>bool</em> <code>caseSensitive</code> (optional):</dt>
 <dd>
-Search is case-sensitive, set this parameter to <em>false</em> to perform a case-insensitive search.<br>
+Search is case-sensitive, set this parameter to <em>false</em> to perform a
+case-insensitive search.<br>
 Default value is <em>true</em>.
 </dd>
 </dl>
 
 ## Examples
 
-Remove all whitespace characters.
+Search is case-sensitive by default. Accented characters match whatever their
+encoding: below, "é" is written precomposed (`\u{E9}`) and decomposed
+(`e\u{301}`).
 
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class User {
-  #[Filter\Replace(search: ' ', replace: '')]
-  public string $email;
-}
-```
-
-```php
-"  bob@example.com   " → "bob@example.com"
-"bob  @   example.com" → "bob@example.com"
-" bob @ example .com " → "bob@example.com"
-```
-
-Replace a string by another.
-
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class Order {
-  #[Filter\Replace('pizza', 'fries')]
-  public string $description;
-}
-```
-
-```php
-"Client wants pizza." → "Client wants fries."
-```
-
-Perform case-insensitive search.
-
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class Famous {
-  #[Filter\Replace('del toro', 'del Toro', caseSensitive: false)]
-  public string $name;
-}
-```
-
-```php
-"Guillermo del toro" → "Guillermo del Toro"
-"Guillermo DEL TORO" → "Guillermo del Toro"
-```
-
-Remove accents from "é", whatever its encoding.
-
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class Menu {
-  #[Filter\Replace('é', 'e', caseSensitive: false)]
-  public string $dish;
-}
-```
-
-```php
-"Café"            → "Cafe"
-"CAFE\u{301} café" → "CAFe cafe"
-```
+| Attribute                                                  | Input                       | Output                  |
+|------------------------------------------------------------|-----------------------------|-------------------------|
+| `#[Replace(' ', '')]`                                      | `" bob @ example .com "`    | `"bob@example.com"`     |
+| `#[Replace(' ', '')]`                                      | `"bob@example.com"`         | `"bob@example.com"`     |
+| `#[Replace(' ', '')]`                                      | `null`                      | `null`                  |
+| `#[Replace('pizza', 'fries')]`                             | `"Client wants pizza."`     | `"Client wants fries."` |
+| `#[Replace('pizza', 'fries')]`                             | `"Client wants PIZZA."`     | `"Client wants PIZZA."` |
+| `#[Replace('del toro', 'del Toro', caseSensitive: false)]` | `"Guillermo del toro"`      | `"Guillermo del Toro"`  |
+| `#[Replace('del toro', 'del Toro', caseSensitive: false)]` | `"Guillermo DEL TORO"`      | `"Guillermo del Toro"`  |
+| `#[Replace("\u{E9}", 'e', caseSensitive: false)]`          | `"Caf\u{E9}"`               | `"Cafe"`                |
+| `#[Replace("\u{E9}", 'e', caseSensitive: false)]`          | `"CAFE\u{301} cafe\u{301}"` | `"CAFe cafe"`           |
 
 ## See also
 

@@ -5,11 +5,11 @@ AtLeast - Value is at least equal to provided bound.
 AtLeast works with numbers, strings, and dates. The value is only compared when
 its type matches the bound, any other value is ignored:
 
-| Bound type                  | Value type                  |
-|-----------------------------|-----------------------------|
-| `int`, `float`              | `int`, `float`              |
-| `string`                    | `string`                    |
-| `DateTimeInterface`         | `DateTimeInterface`         |
+| Bound type          | Value type          |
+|---------------------|---------------------|
+| `int`, `float`      | `int`, `float`      |
+| `string`            | `string`            |
+| `DateTimeInterface` | `DateTimeInterface` |
 
 !!! note "Numeric strings are not numbers"
 
@@ -41,7 +41,8 @@ class Motorcycle {
 ## Parameters
 
 <dl>
-<dt><em>int|float|string|DateTimeInterface</em> <code>number</code> (optional):</dt>
+<dt><em>int|float|string|DateTimeInterface</em>
+<code>number</code> (optional):</dt>
 <dd>
 The property value will be compared against this bound using the
 <code><</code> operator, if value is <strong>less than</strong> the bound
@@ -53,73 +54,27 @@ Default value is <em>0</em>.
 
 ## Examples
 
-Ensure the number is positive or zero.
+Without parameters, the number must be positive or zero.
 
-```php
-use Jawira\Sanitizer\Attribute as Filter;
+* Strings are compared byte by byte, therefore uppercase letters come before
+  lowercase letters. Numeric strings are compared as numbers.
+* Dates are set using `new` in the attribute.
 
-class Post {
-  #[Filter\AtLeast]
-  public int $likes;
-}
-```
-
-```php
-0 → 0
-10 → 10
--5 → 0
-```
-
-Value must be greater or equal than _-273.15_.
-
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class Chemical {
-  #[Filter\AtLeast(number: -273.15)]
-  public int|float $temperature;
-}
-```
-
-```php
-53  → 53
--100.50 → -100.50
--3000 → -273.15
-```
-
-Strings are compared byte by byte, therefore uppercase letters come before
-lowercase letters. Numeric strings are compared as numbers.
-
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class Exam {
-  #[Filter\AtLeast('B')]
-  public string $grade;
-}
-```
-
-```php
-"A" → "B"
-"C" → "C"
-"b" → "b"
-```
-
-Dates are set using `new` in the attribute.
-
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class Booking {
-  #[Filter\AtLeast(new DateTimeImmutable('2026-01-01'))]
-  public DateTimeInterface $date;
-}
-```
-
-```php
-new DateTime('2025-06-01') → DateTimeImmutable('2026-01-01')
-new DateTime('2026-03-15') → DateTime('2026-03-15')
-```
+| Attribute                                         | Input                        | Output                                |
+|---------------------------------------------------|------------------------------|---------------------------------------|
+| `#[AtLeast]`                                      | `-5`                         | `0`                                   |
+| `#[AtLeast]`                                      | `0`                          | `0`                                   |
+| `#[AtLeast]`                                      | `10`                         | `10`                                  |
+| `#[AtLeast]`                                      | `"-5"`                       | `"-5"`                                |
+| `#[AtLeast]`                                      | `null`                       | `null`                                |
+| `#[AtLeast(number: -273.15)]`                     | `-3000`                      | `-273.15`                             |
+| `#[AtLeast(number: -273.15)]`                     | `-100.50`                    | `-100.50`                             |
+| `#[AtLeast(number: -273.15)]`                     | `53`                         | `53`                                  |
+| `#[AtLeast('B')]`                                 | `"A"`                        | `"B"`                                 |
+| `#[AtLeast('B')]`                                 | `"C"`                        | `"C"`                                 |
+| `#[AtLeast('B')]`                                 | `"b"`                        | `"b"`                                 |
+| `#[AtLeast(new DateTimeImmutable('2026-01-01'))]` | `new DateTime('2025-06-01')` | `new DateTimeImmutable('2026-01-01')` |
+| `#[AtLeast(new DateTimeImmutable('2026-01-01'))]` | `new DateTime('2026-03-15')` | `new DateTime('2026-03-15')`          |
 
 ## See also
 

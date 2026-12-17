@@ -85,9 +85,16 @@ use Jawira\Sanitizer\Attribute as Filter;
 class Example {
     #[Filter\Replace('a', 'b')]
     #[Filter\Replace('b', 'c')]
-    public string $letter; // "a" → "c"
+    public string $letter;
 }
 ```
+
+| Attribute                                   | Input  | Output |
+|---------------------------------------------|--------|--------|
+| `#[Replace('a', 'b')] #[Replace('b', 'c')]` | `"a"`  | `"c"`  |
+| `#[Replace('a', 'b')] #[Replace('b', 'c')]` | `"b"`  | `"c"`  |
+| `#[Replace('a', 'b')] #[Replace('b', 'c')]` | `"z"`  | `"z"`  |
+| `#[Replace('a', 'b')] #[Replace('b', 'c')]` | `null` | `null` |
 
 ## Sanitizers are idempotent
 
@@ -95,12 +102,13 @@ Every sanitizer **must be idempotent**: applying it once or many times gives
 the same result. In other words, sanitizing a value that has already been
 sanitized never changes it again.
 
-For example, [Trim](Strings/Trim.md) turns `"  Bob  "` into `"Bob"`, and
+For example, [Trim](Strings/Trim.md) turns `" Bob "` into `"Bob"`, and
 trimming `"Bob"` again still gives `"Bob"`:
 
-```text
-"  Bob  " → "Bob" → "Bob" → "Bob"...
-```
+| Attribute | Input     | Output  |
+|-----------|-----------|---------|
+| `#[Trim]` | `" Bob "` | `"Bob"` |
+| `#[Trim]` | `"Bob"`   | `"Bob"` |
 
 This makes sanitization safe to repeat: you can call `Sanitizer::sanitize` on
 an object that was already cleaned, re-run an interrupted import, or sanitize
@@ -152,12 +160,12 @@ is idempotent too.
 
 Sanitization and validation are complementary, not interchangeable:
 
-|                    | Sanitization                                | Validation                            |
-|--------------------|---------------------------------------------|---------------------------------------|
-| Goal               | Fix the data.                               | Check the data.                       |
-| Changes the value? | Yes.                                        | No.                                   |
-| Invalid input      | Is transformed into a valid shape.          | Is rejected with an error message.    |
-| Example            | `" Bob@Example.COM "` → `"bob@example.com"` | Is `"bob@example.com"` a valid email? |
+|                    | Sanitization                                      | Validation                            |
+|--------------------|---------------------------------------------------|---------------------------------------|
+| Goal               | Fix the data.                                     | Check the data.                       |
+| Changes the value? | Yes.                                              | No.                                   |
+| Invalid input      | Is transformed into a valid shape.                | Is rejected with an error message.    |
+| Example            | `" Bob@Example.COM "` becomes `"bob@example.com"` | Is `"bob@example.com"` a valid email? |
 
 A sanitizer never tells you that something is wrong, it just cleans the value
 as much as it can. For example, [Digits](Numeric-strings/Digits.md) turns

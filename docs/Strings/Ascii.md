@@ -2,9 +2,10 @@
 
 Ascii - Remove all characters except ascii characters.
 
-In practice this means that all characters with a numerical value greater than 127 are removed.
+Ascii only works with `string`, any other type is ignored.
 
-Ascii sanitizer only works with `string`, any other type is ignored.
+In practice this means that all characters with a numerical value greater than
+127 are removed.
 
 ## Basic usage
 
@@ -22,9 +23,10 @@ class User {
 <dl>
 <dt><em>bool</em> <code>onlyPrintable</code> (optional):</dt>
 <dd>
-Default value is <em>false</em>, all ascii characters are preserved.<br>
+When <em>false</em> all ascii characters are preserved.<br>
 When <em>true</em> all characters with numerical value less than 32 are
-also removed, this is the first column of the following table.
+also removed, this is the first column of the following table.<br>
+Default value is <em>false</em>.
 </dd>
 </dl>
 
@@ -32,41 +34,21 @@ also removed, this is the first column of the following table.
 
 ## Examples
 
-Remove all non-ascii characters:
+Remove all non-ascii characters. Set `onlyPrintable` to _true_ to also remove
+non-printable characters.
 
-```php
-use Jawira\Sanitizer\Attribute as Filter;
+| Attribute                       | Input        | Output       |
+|---------------------------------|--------------|--------------|
+| `#[Ascii]`                      | `"Único"`    | `"nico"`     |
+| `#[Ascii]`                      | `"Γεια σας"` | `" "`        |
+| `#[Ascii]`                      | `"Foo\nBar"` | `"Foo\nBar"` |
+| `#[Ascii]`                      | `"\tHello"`  | `"\tHello"`  |
+| `#[Ascii]`                      | `null`       | `null`       |
+| `#[Ascii(onlyPrintable: true)]` | `"Único"`    | `"nico"`     |
+| `#[Ascii(onlyPrintable: true)]` | `"Γεια σας"` | `" "`        |
+| `#[Ascii(onlyPrintable: true)]` | `"Foo\nBar"` | `"FooBar"`   |
+| `#[Ascii(onlyPrintable: true)]` | `"\tHello"`  | `"Hello"`    |
 
-class Message {
-  #[Filter\Ascii]
-  public string $content;
-}
-```
-
-```php
-"Único"    → "nico"
-"Γεια σας" → " "
-"Foo\nBar" → "Foo\nBar"
-"\tHello"  → "\tHello"
-```
-
-Remove all non-ascii characters and removing non-printable characters:
-
-```php
-use Jawira\Sanitizer\Attribute as Filter;
-
-class Message {
-  #[Filter\Ascii(onlyPrintable: true)]
-  public string $content;
-}
-```
-
-```php
-"Único"    → "nico"
-"Γεια σας" → " "
-"Foo\nBar" → "FooBar"
-"\tHello"  → "Hello"
-```
 ## See also
 
--
+\-
