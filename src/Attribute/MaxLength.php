@@ -11,6 +11,7 @@ use function grapheme_substr;
 use function is_string;
 use function mb_strcut;
 use function mb_substr;
+use function strlen;
 
 /**
  * @see https://jawira.github.io/sanitizer/Strings/MaxLength.html
@@ -53,9 +54,21 @@ class MaxLength implements CleanerInterface
     };
   }
 
+  /**
+   * `mb_strcut` counts in bytes like `substr`, but never cuts a multibyte character in half.
+   *
+   * @see https://php.net/manual/en/function.mb-strcut.php
+   */
   private function lengthInBytes(string $value, int $start, ?int $length): string
   {
-    return mb_strcut($value, $start, $length);
+    $result = mb_strcut($value, $start, $length);
+
+    // A negative start is moved back to keep the first character whole, drop it if limit is exceeded.
+    if ($start < 0 && strlen($result) > -$start) {
+      return mb_substr($result, 1);
+    }
+
+    return $result;
   }
 
   private function lengthInCharacters(string $value, int $start, ?int $length): string
