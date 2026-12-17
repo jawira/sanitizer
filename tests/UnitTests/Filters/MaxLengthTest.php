@@ -11,9 +11,11 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 
+use function abs;
 use function grapheme_strlen;
 use function mb_check_encoding;
 use function mb_strlen;
+use function str_ends_with;
 use function str_starts_with;
 use function strlen;
 
@@ -64,6 +66,7 @@ class MaxLengthTest extends TestCase
     $result = $filter->filter($value);
 
     $this->assertSame($expected, $result);
+    $this->assertLessThanOrEqual(abs($length), strlen($expected));
   }
 
   public static function bytesProvider()
@@ -86,13 +89,13 @@ class MaxLengthTest extends TestCase
       ['Я можу їсти шкло, й воно мені не пошкодить.', 500, 'Я можу їсти шкло, й воно мені не пошкодить.'],
       ['ᚠᛇᚻ᛫ᛒᛦᚦ᛫ᚠᚱᚩᚠᚢᚱ᛫ᚠᛁᚱᚪ᛫ᚷᛖᚻᚹᛦᛚᚳᚢᛗ', -3, 'ᛗ'],
       ['ᚠᛇᚻ᛫ᛒᛦᚦ᛫ᚠᚱᚩᚠᚢᚱ᛫ᚠᛁᚱᚪ᛫ᚷᛖᚻᚹᛦᛚᚳᚢᛗ', 3, 'ᚠ'],
-      ['お久しぶりですね', -4, 'すね'],
+      ['お久しぶりですね', -4, 'ね'],
       ['お久しぶりですね', 4, 'お'],
-      ['나는 유리를 먹을 수 있어요. 그래도 아프지 않아요', -15, '프지 않아요'],
+      ['나는 유리를 먹을 수 있어요. 그래도 아프지 않아요', -15, '지 않아요'],
       ['나는 유리를 먹을 수 있어요. 그래도 아프지 않아요', 15, '나는 유리'],
-      ['🇧🇪🇧🇪🇧🇪🇧🇪🇧🇪', -5, '🇧🇪'],
+      ['🇧🇪🇧🇪🇧🇪🇧🇪🇧🇪', -5, '🇪'],
       ['🇧🇪🇧🇪🇧🇪🇧🇪🇧🇪', 5, '🇧'],
-      ['🎃🎃👻🎃🎃', -3, '🎃'],
+      ['🎃🎃👻🎃🎃', -3, ''],
       ['🎃🎃👻🎃🎃', 3, ''],
     ];
   }
@@ -222,6 +225,8 @@ class MaxLengthTest extends TestCase
       'characters, crlf' => ["\r\nabc", 1, LengthMode::Characters, "\r"],
       'graphemes, crlf is one grapheme' => ["\r\nabc", 1, LengthMode::Graphemes, "\r\n"],
       'negative bytes' => ['abcdef', -2, LengthMode::Bytes, 'ef'],
+      'negative bytes drop partial character' => ['しょう', -4, LengthMode::Bytes, 'う'],
+      'negative bytes, character over limit' => ['é', -1, LengthMode::Bytes, ''],
       'negative characters' => ['ñandú', -2, LengthMode::Characters, 'dú'],
       'negative graphemes' => ["ab{$decomposed}", -1, LengthMode::Graphemes, $decomposed],
       'zero, bytes' => ['abc', 0, LengthMode::Bytes, ''],
@@ -255,6 +260,16 @@ class MaxLengthTest extends TestCase
   public function testBytesModeKeepsValidUtf8(string $value, int $length): void
   {
     $this->assertTrue(mb_check_encoding((new MaxLength($length, LengthMode::Bytes))->filter($value), 'UTF-8'));
+  }
+
+  #[DataProvider('limitProvider')]
+  public function testNegativeBytesNeverExceedsLimit(string $value, int $length): void
+  {
+    $result = (new MaxLength(-$length, LengthMode::Bytes))->filter($value);
+
+    $this->assertLessThanOrEqual($length, strlen($result));
+    $this->assertTrue(str_ends_with($value, $result));
+    $this->assertTrue(mb_check_encoding($result, 'UTF-8'));
   }
 
   public static function limitProvider(): array
