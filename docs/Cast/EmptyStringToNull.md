@@ -34,4 +34,4 @@ Set _null_ if value is an empty string, any other value is left untouched.
 ## See also
 
 * [Trim](../Strings/Trim.md) - Strip whitespace (or other characters) from the
-  beginning and end of a string.
+  beginning and end of a _string_.

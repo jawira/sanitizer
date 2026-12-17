@@ -68,6 +68,9 @@ equal than <code>min</code>.
 
 ## Examples
 
+Values outside the bounds are replaced by the nearest bound, any other value is
+left untouched.
+
 * Strings are compared byte by byte, therefore uppercase letters come before
   lowercase letters. Numeric strings are compared as numbers.
 * Dates are set using `new` in the attribute.
@@ -75,10 +78,10 @@ equal than <code>min</code>.
 | Attribute                                                                            | Input                        | Output                                |
 |--------------------------------------------------------------------------------------|------------------------------|---------------------------------------|
 | `#[Clamp(min: 0, max: 100)]`                                                         | `-5`                         | `0`                                   |
+| `#[Clamp(min: 0, max: 100)]`                                                         | `150`                        | `100`                                 |
 | `#[Clamp(min: 0, max: 100)]`                                                         | `0`                          | `0`                                   |
 | `#[Clamp(min: 0, max: 100)]`                                                         | `42.5`                       | `42.5`                                |
 | `#[Clamp(min: 0, max: 100)]`                                                         | `100`                        | `100`                                 |
-| `#[Clamp(min: 0, max: 100)]`                                                         | `150`                        | `100`                                 |
 | `#[Clamp(min: 0, max: 100)]`                                                         | `"150"`                      | `"150"`                               |
 | `#[Clamp(min: 0, max: 100)]`                                                         | `null`                       | `null`                                |
 | `#[Clamp(min: -273.15, max: 1000)]`                                                  | `-3000`                      | `-273.15`                             |

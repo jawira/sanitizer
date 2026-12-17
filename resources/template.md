@@ -49,6 +49,8 @@ section of other pages. Example: "Make a _string_ lowercase."
 
 <!--
 List the types accepted by precondition(). Example: `int` and `float`.
+If the accepted types depend on a parameter, replace the sentence with a table,
+see docs/Comparison/Clamp.md.
 -->
 
 @NAME@ only works with {{SUPPORTED_TYPES}}, any other type is ignored.
@@ -85,7 +87,8 @@ One dt/dd pair per constructor parameter, in the same order as the constructor.
 Use HTML inside the list, Markdown is not parsed there.
 - Required parameter: no "(optional)" and no default value.
 - Optional parameter: "(optional)" and a last line with the default value.
-- Enum parameter: give the full class name, and list every case in a ul.
+- Enum parameter: give the full class name, and list every case in a ul, default
+  value first.
 Without parameters, replace the whole list with the sentence "No parameters."
 If invalid parameters throw an exception, explain it after the list in a
 warning admonition.

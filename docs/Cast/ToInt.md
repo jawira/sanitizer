@@ -1,11 +1,11 @@
 # ToInt
 
-ToInt - Casts value to _integer_.
-
-Empty arrays return _0_, non-empty arrays return _1_.
+ToInt - Cast value to _integer_.
 
 ToInt only works with `null`, `bool`, `float`, `string`, `array`, any other type
 is ignored.
+
+Empty arrays return _0_, non-empty arrays return _1_.
 
 !!! warning
 
@@ -21,7 +21,7 @@ use Jawira\Sanitizer\Attribute as Filter;
 
 class User {
   #[Filter\ToInt]
-  public int|string $age;
+  public null|int $age;
 }
 ```
 
@@ -31,14 +31,15 @@ class User {
 <dt><em>int</em> <code>base</code> (optional):</dt>
 <dd>
 <p>Sets the base, only used when value is <em>string</em>.</p>
-<p>When the base is set to <em>0</em>, the base is determined by string prefix.<br>
+<p>When the base is set to <em>0</em>, the base is determined by string
+prefix.<br>
 If the string starts with:</p>
 <ul>
 <li><code>0b</code> or <code>0B</code> the base is <em>2</em>.</li>
 <li><code>0x</code> or <code>0X</code> the base is <em>16</em>.</li>
 <li><code>0</code> the base is <em>8</em>.</li>
 </ul>
-<p> Default value is <em>10</em>.</p>
+<p>Default value is <em>10</em>.</p>
 </dd>
 </dl>
 
@@ -70,4 +71,4 @@ or hexadecimal strings, or set it to _0_ to detect the base from the prefix.
 
 ## See also
 
-* [ToString](ToString.md) - Casts value to _string_.
+* [ToString](ToString.md) - Cast value to _string_.

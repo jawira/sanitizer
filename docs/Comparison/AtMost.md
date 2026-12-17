@@ -5,11 +5,11 @@ AtMost - Value is at most equal to provided bound.
 AtMost works with numbers, strings, and dates. The value is only compared when
 its type matches the bound, any other value is ignored:
 
-| Bound type                  | Value type                  |
-|-----------------------------|-----------------------------|
-| `int`, `float`              | `int`, `float`              |
-| `string`                    | `string`                    |
-| `DateTimeInterface`         | `DateTimeInterface`         |
+| Bound type          | Value type          |
+|---------------------|---------------------|
+| `int`, `float`      | `int`, `float`      |
+| `string`            | `string`            |
+| `DateTimeInterface` | `DateTimeInterface` |
 
 !!! note "Numeric strings are not numbers"
 
@@ -41,7 +41,8 @@ class Exam {
 ## Parameters
 
 <dl>
-<dt><em>int|float|string|DateTimeInterface</em> <code>number</code> (optional):</dt>
+<dt><em>int|float|string|DateTimeInterface</em>
+<code>number</code> (optional):</dt>
 <dd>
 The property value will be compared against this bound using the
 <code>></code> operator, if value is <strong>greater than</strong> the bound
@@ -59,23 +60,23 @@ Without parameters, the number must be negative or zero.
   lowercase letters. Numeric strings are compared as numbers.
 * Dates are set using `new` in the attribute.
 
-| Attribute | Input | Output |
-|---|---|---|
-| `#[AtMost]` | `50` | `0` |
-| `#[AtMost]` | `-5` | `-5` |
-| `#[AtMost]` | `-500.45` | `-500.45` |
-| `#[AtMost(number: 20)]` | `50` | `20` |
-| `#[AtMost(number: 20)]` | `36` | `20` |
-| `#[AtMost(number: 20)]` | `10` | `10` |
-| `#[AtMost(number: 20)]` | `0` | `0` |
-| `#[AtMost(number: 20)]` | `-2` | `-2` |
-| `#[AtMost(number: 20)]` | `"50"` | `"50"` |
-| `#[AtMost(number: 20)]` | `null` | `null` |
-| `#[AtMost('D')]` | `"F"` | `"D"` |
-| `#[AtMost('D')]` | `"C"` | `"C"` |
-| `#[AtMost('D')]` | `"a"` | `"D"` |
+| Attribute                                        | Input                        | Output                                |
+|--------------------------------------------------|------------------------------|---------------------------------------|
+| `#[AtMost]`                                      | `50`                         | `0`                                   |
+| `#[AtMost]`                                      | `-5`                         | `-5`                                  |
+| `#[AtMost]`                                      | `-500.45`                    | `-500.45`                             |
+| `#[AtMost(number: 20)]`                          | `50`                         | `20`                                  |
+| `#[AtMost(number: 20)]`                          | `36`                         | `20`                                  |
+| `#[AtMost(number: 20)]`                          | `10`                         | `10`                                  |
+| `#[AtMost(number: 20)]`                          | `0`                          | `0`                                   |
+| `#[AtMost(number: 20)]`                          | `-2`                         | `-2`                                  |
+| `#[AtMost(number: 20)]`                          | `"50"`                       | `"50"`                                |
+| `#[AtMost(number: 20)]`                          | `null`                       | `null`                                |
+| `#[AtMost('D')]`                                 | `"F"`                        | `"D"`                                 |
+| `#[AtMost('D')]`                                 | `"C"`                        | `"C"`                                 |
+| `#[AtMost('D')]`                                 | `"a"`                        | `"D"`                                 |
 | `#[AtMost(new DateTimeImmutable('2026-12-31'))]` | `new DateTime('2027-03-03')` | `new DateTimeImmutable('2026-12-31')` |
-| `#[AtMost(new DateTimeImmutable('2026-12-31'))]` | `new DateTime('2026-03-15')` | `new DateTime('2026-03-15')` |
+| `#[AtMost(new DateTimeImmutable('2026-12-31'))]` | `new DateTime('2026-03-15')` | `new DateTime('2026-03-15')`          |
 
 ## See also
 

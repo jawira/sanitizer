@@ -29,17 +29,17 @@ Default value is empty array.
 
 Strip all HTML tags, except those listed in `allowedTags`.
 
-| Attribute | Input | Output |
-|---|---|---|
-| `#[StripTags]` | `"Foo<br>Bar"` | `"FooBar"` |
-| `#[StripTags]` | `"<p>Hello <strong>John</strong></p>"` | `"Hello John"` |
-| `#[StripTags]` | `"Foo<!-- comment -->Bar"` | `"FooBar"` |
-| `#[StripTags]` | `"Hello John"` | `"Hello John"` |
-| `#[StripTags]` | `null` | `null` |
-| `#[StripTags(allowedTags: ['br', 'p'])]` | `"Foo<br>Bar"` | `"Foo<br>Bar"` |
+| Attribute                                | Input                                  | Output                |
+|------------------------------------------|----------------------------------------|-----------------------|
+| `#[StripTags]`                           | `"Foo<br>Bar"`                         | `"FooBar"`            |
+| `#[StripTags]`                           | `"<p>Hello <strong>John</strong></p>"` | `"Hello John"`        |
+| `#[StripTags]`                           | `"Foo<!-- comment -->Bar"`             | `"FooBar"`            |
+| `#[StripTags]`                           | `"Hello John"`                         | `"Hello John"`        |
+| `#[StripTags]`                           | `null`                                 | `null`                |
+| `#[StripTags(allowedTags: ['br', 'p'])]` | `"Foo<br>Bar"`                         | `"Foo<br>Bar"`        |
 | `#[StripTags(allowedTags: ['br', 'p'])]` | `"<p>Hello <strong>John</strong></p>"` | `"<p>Hello John</p>"` |
 
 ## See also
 
-* [Replace](Replace.md) - Replace all occurrences of the search _string_ with the
-replacement _string_.
+* [Replace](Replace.md) - Replace all occurrences of the search _string_ with
+  the replacement _string_.

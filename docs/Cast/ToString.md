@@ -1,6 +1,6 @@
 # ToString
 
-ToString - Casts value to _string_.
+ToString - Cast value to _string_.
 
 ToString only works with `null`, `bool`, `int`, `float`, and `Stringable`
 objects, any other type is ignored.
@@ -12,7 +12,7 @@ use Jawira\Sanitizer\Attribute as Filter;
 
 class User {
   #[Filter\ToString]
-  public string $name;
+  public null|string $phone;
 }
 ```
 
@@ -45,4 +45,4 @@ class Customer implements Stringable {
 
 ## See also
 
-* [ToInt](ToInt.md) - Casts value to _integer_.
+* [ToInt](ToInt.md) - Cast value to _integer_.

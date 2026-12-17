@@ -3,6 +3,8 @@
 FloatChars - Remove all characters except `0-9`, `+`, `-`, `.` and
 optionally `,`, `e`, and `E`.
 
+FloatChars only works with `string`, any other type is ignored.
+
 FloatChars does not verify if a string is a well-formed float string, it only
 verifies that all characters belong to a certain character set.<br>
 Therefore, even if it's counterintuitive, FloatChars will leave the following
@@ -11,8 +13,6 @@ strings unmodified:
 * "13"
 * "-50.3"
 * "+-456...789"
-
-FloatChars only works with `string`, any other type is ignored.
 
 ## Basic usage
 

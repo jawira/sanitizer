@@ -5,11 +5,11 @@ AtLeast - Value is at least equal to provided bound.
 AtLeast works with numbers, strings, and dates. The value is only compared when
 its type matches the bound, any other value is ignored:
 
-| Bound type                  | Value type                  |
-|-----------------------------|-----------------------------|
-| `int`, `float`              | `int`, `float`              |
-| `string`                    | `string`                    |
-| `DateTimeInterface`         | `DateTimeInterface`         |
+| Bound type          | Value type          |
+|---------------------|---------------------|
+| `int`, `float`      | `int`, `float`      |
+| `string`            | `string`            |
+| `DateTimeInterface` | `DateTimeInterface` |
 
 !!! note "Numeric strings are not numbers"
 
@@ -41,7 +41,8 @@ class Motorcycle {
 ## Parameters
 
 <dl>
-<dt><em>int|float|string|DateTimeInterface</em> <code>number</code> (optional):</dt>
+<dt><em>int|float|string|DateTimeInterface</em>
+<code>number</code> (optional):</dt>
 <dd>
 The property value will be compared against this bound using the
 <code><</code> operator, if value is <strong>less than</strong> the bound
@@ -59,21 +60,21 @@ Without parameters, the number must be positive or zero.
   lowercase letters. Numeric strings are compared as numbers.
 * Dates are set using `new` in the attribute.
 
-| Attribute | Input | Output |
-|---|---|---|
-| `#[AtLeast]` | `-5` | `0` |
-| `#[AtLeast]` | `0` | `0` |
-| `#[AtLeast]` | `10` | `10` |
-| `#[AtLeast]` | `"-5"` | `"-5"` |
-| `#[AtLeast]` | `null` | `null` |
-| `#[AtLeast(number: -273.15)]` | `-3000` | `-273.15` |
-| `#[AtLeast(number: -273.15)]` | `-100.50` | `-100.50` |
-| `#[AtLeast(number: -273.15)]` | `53` | `53` |
-| `#[AtLeast('B')]` | `"A"` | `"B"` |
-| `#[AtLeast('B')]` | `"C"` | `"C"` |
-| `#[AtLeast('B')]` | `"b"` | `"b"` |
+| Attribute                                         | Input                        | Output                                |
+|---------------------------------------------------|------------------------------|---------------------------------------|
+| `#[AtLeast]`                                      | `-5`                         | `0`                                   |
+| `#[AtLeast]`                                      | `0`                          | `0`                                   |
+| `#[AtLeast]`                                      | `10`                         | `10`                                  |
+| `#[AtLeast]`                                      | `"-5"`                       | `"-5"`                                |
+| `#[AtLeast]`                                      | `null`                       | `null`                                |
+| `#[AtLeast(number: -273.15)]`                     | `-3000`                      | `-273.15`                             |
+| `#[AtLeast(number: -273.15)]`                     | `-100.50`                    | `-100.50`                             |
+| `#[AtLeast(number: -273.15)]`                     | `53`                         | `53`                                  |
+| `#[AtLeast('B')]`                                 | `"A"`                        | `"B"`                                 |
+| `#[AtLeast('B')]`                                 | `"C"`                        | `"C"`                                 |
+| `#[AtLeast('B')]`                                 | `"b"`                        | `"b"`                                 |
 | `#[AtLeast(new DateTimeImmutable('2026-01-01'))]` | `new DateTime('2025-06-01')` | `new DateTimeImmutable('2026-01-01')` |
-| `#[AtLeast(new DateTimeImmutable('2026-01-01'))]` | `new DateTime('2026-03-15')` | `new DateTime('2026-03-15')` |
+| `#[AtLeast(new DateTimeImmutable('2026-01-01'))]` | `new DateTime('2026-03-15')` | `new DateTime('2026-03-15')`          |
 
 ## See also
 

@@ -2,10 +2,10 @@
 
 Ascii - Remove all characters except ascii characters.
 
+Ascii only works with `string`, any other type is ignored.
+
 In practice this means that all characters with a numerical value greater than
 127 are removed.
-
-Ascii sanitizer only works with `string`, any other type is ignored.
 
 ## Basic usage
 
@@ -23,9 +23,10 @@ class User {
 <dl>
 <dt><em>bool</em> <code>onlyPrintable</code> (optional):</dt>
 <dd>
-Default value is <em>false</em>, all ascii characters are preserved.<br>
+When <em>false</em> all ascii characters are preserved.<br>
 When <em>true</em> all characters with numerical value less than 32 are
-also removed, this is the first column of the following table.
+also removed, this is the first column of the following table.<br>
+Default value is <em>false</em>.
 </dd>
 </dl>
 
