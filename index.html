@@ -1,0 +1,1736 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <meta name="author" content="Jawira Portugal">
+      
+      
+      
+      
+        <link rel="next" href="Cast/EmptyStringToNull.html">
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.5.17">
+    
+    
+      
+        <title>jawira/sanitizer v2.2.0</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.bcfcd587.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#install" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="jawira/sanitizer v2.2.0" class="md-header__button md-logo" aria-label="jawira/sanitizer v2.2.0" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            jawira/sanitizer v2.2.0
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Home
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/jawira/sanitizer" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="jawira/sanitizer v2.2.0" class="md-nav__button md-logo" aria-label="jawira/sanitizer v2.2.0" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    jawira/sanitizer v2.2.0
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/jawira/sanitizer" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="index.html" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#install" class="md-nav__link">
+    <span class="md-ellipsis">
+      Install
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-to-use-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      When to use it
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      Usage
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      How it works
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sanitizers-are-idempotent" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sanitizers are idempotent
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sanitization-vs-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sanitization vs validation
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      Interface
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#list-of-available-sanitizers" class="md-nav__link">
+    <span class="md-ellipsis">
+      List of available sanitizers
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="List of available sanitizers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cast-sanitizers" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cast sanitizers
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comparison-sanitizers" class="md-nav__link">
+    <span class="md-ellipsis">
+      Comparison sanitizers
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#letter-case-sanitizers" class="md-nav__link">
+    <span class="md-ellipsis">
+      Letter case sanitizers
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#numbers-sanitizers" class="md-nav__link">
+    <span class="md-ellipsis">
+      Numbers sanitizers
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#numeric-strings-sanitizers" class="md-nav__link">
+    <span class="md-ellipsis">
+      Numeric strings sanitizers
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#strings-sanitizers" class="md-nav__link">
+    <span class="md-ellipsis">
+      Strings sanitizers
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Cast
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Cast
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Cast/EmptyStringToNull.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    EmptyStringToNull
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Cast/ToInt.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ToInt
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Cast/ToString.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ToString
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Comparison
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Comparison
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Comparison/AtLeast.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AtLeast
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Comparison/AtMost.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AtMost
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Comparison/Clamp.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Clamp
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Letter case
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Letter case
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Letter-case/Lowercase.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Lowercase
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Letter-case/Title.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Title
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Letter-case/Uppercase.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Uppercase
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Numbers
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Numbers
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Numbers/Absolute.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Absolute
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Numeric strings
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Numeric strings
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Numeric-strings/Digits.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Digits
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Numeric-strings/FloatChars.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FloatChars
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Numeric-strings/IntegerChars.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    IntegerChars
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Strings
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Strings
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Strings/Ascii.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ascii
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Strings/MaxLength.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MaxLength
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Strings/Pad.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pad
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Strings/Replace.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Replace
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Strings/StripTags.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    StripTags
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Strings/Trim.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Trim
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#install" class="md-nav__link">
+    <span class="md-ellipsis">
+      Install
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-to-use-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      When to use it
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      Usage
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      How it works
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sanitizers-are-idempotent" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sanitizers are idempotent
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sanitization-vs-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sanitization vs validation
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      Interface
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#list-of-available-sanitizers" class="md-nav__link">
+    <span class="md-ellipsis">
+      List of available sanitizers
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="List of available sanitizers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cast-sanitizers" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cast sanitizers
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comparison-sanitizers" class="md-nav__link">
+    <span class="md-ellipsis">
+      Comparison sanitizers
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#letter-case-sanitizers" class="md-nav__link">
+    <span class="md-ellipsis">
+      Letter case sanitizers
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#numbers-sanitizers" class="md-nav__link">
+    <span class="md-ellipsis">
+      Numbers sanitizers
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#numeric-strings-sanitizers" class="md-nav__link">
+    <span class="md-ellipsis">
+      Numeric strings sanitizers
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#strings-sanitizers" class="md-nav__link">
+    <span class="md-ellipsis">
+      Strings sanitizers
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+  <h1>Home</h1>
+
+<p><strong>jawira/sanitizer</strong> cleans the properties of your objects using PHP
+attributes.</p>
+<p>Data coming from users, forms, APIs, or CSV files is often messy: extra
+whitespace, inconsistent letter case, stray characters, out-of-range numbers...
+Instead of cleaning each value by hand, declare how each property should be
+cleaned, and let the sanitizer do the work.</p>
+<h2 id="install">Install</h2>
+<div class="highlight"><pre><span></span><code><span class="go">composer require jawira/sanitizer</span>
+</code></pre></div>
+<h2 id="when-to-use-it">When to use it</h2>
+<p>This library is especially useful when data comes from <strong>non-human sources</strong>,
+where there is nobody to ask to fix the input:</p>
+<ul>
+<li>Synchronization between databases or systems.</li>
+<li>Third-party APIs and webhooks.</li>
+<li>CSV, XML, or spreadsheet imports.</li>
+<li>Migrations from legacy databases.</li>
+</ul>
+<p>It was originally created to synchronize databases through an API, in an
+automated task. Since nobody was there to fix invalid values, a single
+malformed value could stop the whole execution. With sanitizers, many of these
+values are fixed automatically, so the process keeps running.</p>
+<p>When data comes from a <strong>human</strong>, for example through a web form, it is
+usually better to show a validation error, so the user can fix the value
+themselves. Sanitizers can still be used to fix harmless issues, like trimming
+whitespace.</p>
+<h2 id="usage">Usage</h2>
+<p>Add sanitizer attributes to your class:</p>
+<div class="highlight"><pre><span></span><code><span class="x">use Jawira\Sanitizer\Attribute as Filter;</span>
+
+<span class="x">class User {</span>
+<span class="x">    #[Filter\Trim]</span>
+<span class="x">    #[Filter\Title]</span>
+<span class="x">    public string $name;</span>
+<span class="x">}</span>
+</code></pre></div>
+<p>Call <code>Sanitizer::sanitize</code> method to apply sanitizers on object:</p>
+<div class="highlight"><pre><span></span><code><span class="x">use Jawira\Sanitizer\Sanitizer;</span>
+
+<span class="x">// Setting value</span>
+<span class="x">$user = new User();</span>
+<span class="x">$user-&gt;name = &#39; BOB &#39;;</span>
+
+<span class="x">// Cleaning object&#39;s properties</span>
+<span class="x">$sanitizer = new Sanitizer();</span>
+<span class="x">$sanitizer-&gt;sanitize($user);</span>
+
+<span class="x">echo $user-&gt;name; // &#39;Bob&#39;</span>
+</code></pre></div>
+<h2 id="how-it-works">How it works</h2>
+<ul>
+<li><strong>All properties are sanitized</strong>, whatever their visibility: <code>public</code>,
+  <code>protected</code>, and <code>private</code>.</li>
+<li><strong>Sanitizers are applied from top to bottom</strong>, the output of one sanitizer is
+  the input of the next one (see example below).</li>
+<li><strong>Values of the wrong type are left untouched.</strong> Each sanitizer only works
+  with some types, for example <a href="Strings/Trim.html">Trim</a> only works with <em>string</em>:
+  when applied to an <em>int</em> or to <em>null</em> it silently does nothing.
+  This makes sanitizers safe to use on nullable or union-typed properties.</li>
+<li><strong>Uninitialized properties are skipped.</strong></li>
+<li><strong>Readonly properties are not supported</strong>, sanitizing an initialized readonly
+  property throws an <code>Error</code>.</li>
+</ul>
+<p>Sanitizers order matters, in this example "a" becomes "b", then "b" becomes
+"c":</p>
+<div class="highlight"><pre><span></span><code><span class="x">use Jawira\Sanitizer\Attribute as Filter;</span>
+
+<span class="x">class Example {</span>
+<span class="x">    #[Filter\Replace(&#39;a&#39;, &#39;b&#39;)]</span>
+<span class="x">    #[Filter\Replace(&#39;b&#39;, &#39;c&#39;)]</span>
+<span class="x">    public string $letter;</span>
+<span class="x">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#[Replace('a', 'b')] #[Replace('b', 'c')]</code></td>
+<td><code>"a"</code></td>
+<td><code>"c"</code></td>
+</tr>
+<tr>
+<td><code>#[Replace('a', 'b')] #[Replace('b', 'c')]</code></td>
+<td><code>"b"</code></td>
+<td><code>"c"</code></td>
+</tr>
+<tr>
+<td><code>#[Replace('a', 'b')] #[Replace('b', 'c')]</code></td>
+<td><code>"z"</code></td>
+<td><code>"z"</code></td>
+</tr>
+<tr>
+<td><code>#[Replace('a', 'b')] #[Replace('b', 'c')]</code></td>
+<td><code>null</code></td>
+<td><code>null</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sanitizers-are-idempotent">Sanitizers are idempotent</h2>
+<p>Every sanitizer <strong>must be idempotent</strong>: applying it once or many times gives
+the same result. In other words, sanitizing a value that has already been
+sanitized never changes it again.</p>
+<p>For example, <a href="Strings/Trim.html">Trim</a> turns <code>" Bob "</code> into <code>"Bob"</code>, and
+trimming <code>"Bob"</code> again still gives <code>"Bob"</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#[Trim]</code></td>
+<td><code>" Bob "</code></td>
+<td><code>"Bob"</code></td>
+</tr>
+<tr>
+<td><code>#[Trim]</code></td>
+<td><code>"Bob"</code></td>
+<td><code>"Bob"</code></td>
+</tr>
+</tbody>
+</table>
+<p>This makes sanitization safe to repeat: you can call <code>Sanitizer::sanitize</code> on
+an object that was already cleaned, re-run an interrupted import, or sanitize
+the same data at different layers of your application, without corrupting
+values.</p>
+<p>The same applies to a whole object, for example with the following class:</p>
+<div class="highlight"><pre><span></span><code><span class="x">use Jawira\Sanitizer\Attribute as Filter;</span>
+
+<span class="x">class Customer {</span>
+<span class="x">    #[Filter\Trim]</span>
+<span class="x">    #[Filter\Title]</span>
+<span class="x">    public string $name;</span>
+
+<span class="x">    #[Filter\Digits]</span>
+<span class="x">    public string $phone;</span>
+
+<span class="x">    #[Filter\AtLeast(0)]</span>
+<span class="x">    #[Filter\AtMost(120)]</span>
+<span class="x">    public int $age;</span>
+<span class="x">}</span>
+</code></pre></div>
+<p>Sanitizing the object a second time leaves every value untouched:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Original value</th>
+<th>1st sanitization</th>
+<th>2nd sanitization</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>"  jOHN doe "</code></td>
+<td><code>"John Doe"</code></td>
+<td><code>"John Doe"</code></td>
+</tr>
+<tr>
+<td><code>phone</code></td>
+<td><code>"+1 (555) 123-4567"</code></td>
+<td><code>"15551234567"</code></td>
+<td><code>"15551234567"</code></td>
+</tr>
+<tr>
+<td><code>age</code></td>
+<td><code>999</code></td>
+<td><code>120</code></td>
+<td><code>120</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="x">$sanitizer-&gt;sanitize($customer); // Values are cleaned</span>
+<span class="x">$sanitizer-&gt;sanitize($customer); // Nothing changes</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><a href="Strings/Replace.html">Replace</a> is idempotent only if the replacement string
+does not contain the search string. For example <code>Replace('a', 'aa')</code> turns
+<code>"a"</code> into <code>"aa"</code>, then into <code>"aaaa"</code>... Avoid this kind of configuration.</p>
+</div>
+<p>If you write your own sanitizer by implementing <code>CleanerInterface</code>, make sure it
+is idempotent too.</p>
+<h2 id="sanitization-vs-validation">Sanitization vs validation</h2>
+<p>Sanitization and validation are complementary, not interchangeable:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Sanitization</th>
+<th>Validation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goal</td>
+<td>Fix the data.</td>
+<td>Check the data.</td>
+</tr>
+<tr>
+<td>Changes the value?</td>
+<td>Yes.</td>
+<td>No.</td>
+</tr>
+<tr>
+<td>Invalid input</td>
+<td>Is transformed into a valid shape.</td>
+<td>Is rejected with an error message.</td>
+</tr>
+<tr>
+<td>Example</td>
+<td><code>" Bob@Example.COM "</code> becomes <code>"bob@example.com"</code></td>
+<td>Is <code>"bob@example.com"</code> a valid email?</td>
+</tr>
+</tbody>
+</table>
+<p>A sanitizer never tells you that something is wrong, it just cleans the value
+as much as it can. For example, <a href="Numeric-strings/Digits.html">Digits</a> turns
+<code>"Hello"</code> into an empty string <code>""</code>, which may still be invalid for your
+application.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Sanitization is not a replacement for a proper data validation mechanism
+and database constraints.</p>
+</div>
+<p>Sanitizers make data <em>cleaner</em>, not <em>correct</em>: a trimmed and lowercased string
+is not necessarily a valid email address, and a number forced between 0 and
+100 may still be the wrong number. Always keep:</p>
+<ul>
+<li><strong>Validation</strong>, to reject values that cannot be fixed.</li>
+<li><strong>Database constraints</strong>, as the last line of defense (<code>NOT NULL</code>, <code>UNIQUE</code>,
+  foreign keys...).</li>
+</ul>
+<p>Sanitizers are also not a security mechanism: they do not replace prepared
+statements against SQL injection, nor output escaping against XSS.</p>
+<p>The recommended workflow is to <strong>sanitize first, then validate</strong>. This way
+users are not bothered with errors for trivial issues like a trailing space,
+and the validator checks the final, cleaned value.</p>
+<p>Sanitizer attributes can be mixed with attributes from other libraries, for
+example
+with <a href="https://symfony.com/doc/current/validation.html">Symfony Validator</a>
+constraints:</p>
+<div class="highlight"><pre><span></span><code><span class="x">use Jawira\Sanitizer\Attribute as Filter;</span>
+<span class="x">use Symfony\Component\Validator\Constraints as Assert;</span>
+
+<span class="x">class User {</span>
+<span class="x">    #[Filter\Trim]</span>
+<span class="x">    #[Filter\Lowercase]</span>
+<span class="x">    #[Assert\NotBlank]</span>
+<span class="x">    #[Assert\Email]</span>
+<span class="x">    public string $email;</span>
+<span class="x">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="x">$sanitizer-&gt;sanitize($user);              // 1. Clean</span>
+<span class="x">$violations = $validator-&gt;validate($user); // 2. Check</span>
+</code></pre></div>
+<h2 id="interface">Interface</h2>
+<p><code>Sanitizer</code> implements <code>SanitizerInterface</code>. Type-hint the interface rather than
+the class: frameworks with dependency injection, like Symfony, can then inject
+the sanitizer automatically, and it is easy to replace with a mock in tests.</p>
+<div class="highlight"><pre><span></span><code><span class="x">use Jawira\Sanitizer\SanitizerInterface;</span>
+
+<span class="x">class UserImporter {</span>
+<span class="x">    public function __construct(private SanitizerInterface $sanitizer) {}</span>
+<span class="x">}</span>
+</code></pre></div>
+<p>In Symfony, classes from <code>vendor/</code> are not registered automatically, so register
+the service and its alias in <code>config/services.yaml</code> (see
+<a href="https://symfony.com/doc/current/service_container.html#explicitly-configuring-services-and-arguments">Explicitly configuring services</a>
+and
+<a href="https://symfony.com/doc/current/service_container/autowiring.html#working-with-interfaces">Working with interfaces</a>):</p>
+<div class="highlight"><pre><span></span><code><span class="nt">services</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">Jawira\Sanitizer\Sanitizer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~</span>
+<span class="w">    </span><span class="nt">Jawira\Sanitizer\SanitizerInterface</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;@Jawira\Sanitizer\Sanitizer&#39;</span>
+</code></pre></div>
+<h2 id="list-of-available-sanitizers">List of available sanitizers</h2>
+<h3 id="cast-sanitizers">Cast sanitizers</h3>
+<table>
+<thead>
+<tr>
+<th>Sanitizer</th>
+<th>Works with</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Cast/EmptyStringToNull.html">EmptyStringToNull</a></td>
+<td><em>string</em></td>
+<td>Set <em>null</em> if value is empty <em>string</em>.</td>
+</tr>
+<tr>
+<td><a href="Cast/ToInt.html">ToInt</a></td>
+<td><em>null</em>, <em>bool</em>, <em>float</em>,<br><em>string</em>, <em>array</em></td>
+<td>Cast value to <em>integer</em>.</td>
+</tr>
+<tr>
+<td><a href="Cast/ToString.html">ToString</a></td>
+<td><em>null</em>, <em>bool</em>, <em>int</em>,<br><em>float</em>, <em>Stringable</em></td>
+<td>Cast value to <em>string</em>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="comparison-sanitizers">Comparison sanitizers</h3>
+<table>
+<thead>
+<tr>
+<th>Sanitizer</th>
+<th>Works with</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Comparison/AtLeast.html">AtLeast</a></td>
+<td><em>int</em>, <em>float</em>, <em>string</em>, <em>DateTimeInterface</em></td>
+<td>Value is at least equal to provided bound.</td>
+</tr>
+<tr>
+<td><a href="Comparison/AtMost.html">AtMost</a></td>
+<td><em>int</em>, <em>float</em>, <em>string</em>, <em>DateTimeInterface</em></td>
+<td>Value is at most equal to provided bound.</td>
+</tr>
+<tr>
+<td><a href="Comparison/Clamp.html">Clamp</a></td>
+<td><em>int</em>, <em>float</em>, <em>string</em>, <em>DateTimeInterface</em></td>
+<td>Value is kept between provided bounds.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="letter-case-sanitizers">Letter case sanitizers</h3>
+<table>
+<thead>
+<tr>
+<th>Sanitizer</th>
+<th>Works with</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Letter-case/Lowercase.html">Lowercase</a></td>
+<td><em>string</em></td>
+<td>Make a <em>string</em> lowercase.</td>
+</tr>
+<tr>
+<td><a href="Letter-case/Title.html">Title</a></td>
+<td><em>string</em></td>
+<td>Converts the first letter of each word to uppercase and leaves the others as lowercase.</td>
+</tr>
+<tr>
+<td><a href="Letter-case/Uppercase.html">Uppercase</a></td>
+<td><em>string</em></td>
+<td>Make a <em>string</em> uppercase.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="numbers-sanitizers">Numbers sanitizers</h3>
+<table>
+<thead>
+<tr>
+<th>Sanitizer</th>
+<th>Works with</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Numbers/Absolute.html">Absolute</a></td>
+<td><em>int</em>, <em>float</em></td>
+<td>Absolute value.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="numeric-strings-sanitizers">Numeric strings sanitizers</h3>
+<table>
+<thead>
+<tr>
+<th>Sanitizer</th>
+<th>Works with</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Numeric-strings/Digits.html">Digits</a></td>
+<td><em>string</em></td>
+<td>Remove all characters except digits.</td>
+</tr>
+<tr>
+<td><a href="Numeric-strings/FloatChars.html">FloatChars</a></td>
+<td><em>string</em></td>
+<td>Remove all characters except <code>0-9</code>, <code>+</code>, <code>-</code>, <code>.</code> and optionally <code>,</code>, <code>e</code>, and <code>E</code>.</td>
+</tr>
+<tr>
+<td><a href="Numeric-strings/IntegerChars.html">IntegerChars</a></td>
+<td><em>string</em></td>
+<td>Remove all characters except <code>0-9</code>, <code>+</code>, <code>-</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="strings-sanitizers">Strings sanitizers</h3>
+<table>
+<thead>
+<tr>
+<th>Sanitizer</th>
+<th>Works with</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Strings/Ascii.html">Ascii</a></td>
+<td><em>string</em></td>
+<td>Remove all characters except ascii characters.</td>
+</tr>
+<tr>
+<td><a href="Strings/MaxLength.html">MaxLength</a></td>
+<td><em>string</em></td>
+<td>Limit string length.</td>
+</tr>
+<tr>
+<td><a href="Strings/Pad.html">Pad</a></td>
+<td><em>string</em></td>
+<td>Pad a <em>string</em> to a certain length with another <em>string</em>.</td>
+</tr>
+<tr>
+<td><a href="Strings/Replace.html">Replace</a></td>
+<td><em>string</em></td>
+<td>Replace all occurrences of the search <em>string</em> with the replacement <em>string</em>.</td>
+</tr>
+<tr>
+<td><a href="Strings/StripTags.html">StripTags</a></td>
+<td><em>string</em></td>
+<td>Strip HTML and PHP tags from a <em>string</em>.</td>
+</tr>
+<tr>
+<td><a href="Strings/Trim.html">Trim</a></td>
+<td><em>string</em></td>
+<td>Strip whitespace (or other characters) from the beginning and end of a <em>string</em>.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2023-2026 Jawira Portugal
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": ".", "features": [], "search": "assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="assets/javascripts/bundle.1e8ae164.min.js"></script>
+      
+    
+  </body>
+</html>
