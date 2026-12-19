@@ -251,4 +251,30 @@ class PadTest extends TestCase
     $this->expectException(FilterException::class);
     (new Pad(5))->filter(42);
   }
+
+  #[DataProvider('invalidPadStringProvider')]
+  public function testInvalidPadStringThrowsInConstructor(int $length, string $padString, string $message): void
+  {
+    $this->expectException(FilterException::class);
+    $this->expectExceptionMessage($message);
+
+    new Pad($length, $padString);
+  }
+
+  public static function invalidPadStringProvider(): array
+  {
+    return [
+      'empty, padding needed' => [10, '', 'Pad padString must not be empty.'],
+      'empty, no padding needed' => [0, '', 'Pad padString must not be empty.'],
+      'invalid utf-8' => [10, "\xFF", 'Pad padString must be valid UTF-8.'],
+      'invalid utf-8, no padding needed' => [0, "\xFF", 'Pad padString must be valid UTF-8.'],
+    ];
+  }
+
+  public function testPadStringIsNormalizedToNfc(): void
+  {
+    $result = (new Pad(3, "e\u{301}", Side::Left))->filter('a');
+
+    $this->assertSame("\u{E9}\u{E9}a", $result);
+  }
 }
