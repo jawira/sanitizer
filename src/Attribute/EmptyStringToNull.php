@@ -6,7 +6,11 @@ use Attribute;
 use Override;
 
 /**
+ * Set null if value is an empty string.
+ *
+ * @deprecated use {@see NullIf} instead, `#[NullIf('')]` behaves the same way
  * @see https://jawira.github.io/sanitizer/Cast/EmptyStringToNull.html
+ * @see https://jawira.github.io/sanitizer/Cast/NullIf.html
  *
  * @author Jawira Portugal <dev@tugal.be>
  * @copyright © 2023-2026 Jawira Portugal

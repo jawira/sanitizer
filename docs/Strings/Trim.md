@@ -59,4 +59,5 @@ side, and `characters` to remove other characters.
 
 ## See also
 
+* [NullIf](../Cast/NullIf.md) - Set _null_ if value is identical to one of the provided values.
 * [Pad](Pad.md) - Pad a _string_ to a certain length with another _string_.

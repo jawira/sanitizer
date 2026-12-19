@@ -34,7 +34,6 @@ class StripTags implements CleanerInterface
   {
     assert(is_string($value));
 
-    // @psalm-suppress InvalidArgument
     return strip_tags($value, $this->allowedTags);
   }
 }

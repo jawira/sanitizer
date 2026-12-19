@@ -36,6 +36,9 @@ class AllFilters
   #[Filter\EmptyStringToNull]
   public mixed $emptyStringToNull;
 
+  #[Filter\NullIf(['N/A', '-'])]
+  public mixed $nullIf;
+
   #[Filter\FloatChars(allowThousand: true, allowScientific: true)]
   public mixed $floatChars;
 

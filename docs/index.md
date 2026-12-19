@@ -245,11 +245,12 @@ services:
 
 ### Cast sanitizers
 
-| Sanitizer                                      | Works with                                      | Description                            |
-|------------------------------------------------|-------------------------------------------------|----------------------------------------|
-| [EmptyStringToNull](Cast/EmptyStringToNull.md) | _string_                                        | Set _null_ if value is empty _string_. |
-| [ToInt](Cast/ToInt.md)                         | _null_, _bool_, _float_,<br>_string_, _array_   | Cast value to _integer_.               |
-| [ToString](Cast/ToString.md)                   | _null_, _bool_, _int_,<br>_float_, _Stringable_ | Cast value to _string_.                |
+| Sanitizer                                      | Works with                                      | Description                                                     |
+|------------------------------------------------|-------------------------------------------------|-----------------------------------------------------------------|
+| [EmptyStringToNull](Cast/EmptyStringToNull.md) | _string_                                        | Deprecated, use NullIf.                                         |
+| [NullIf](Cast/NullIf.md)                       | _string_, _int_, _float_, _bool_                | Set _null_ if value is identical to one of the provided values. |
+| [ToInt](Cast/ToInt.md)                         | _null_, _bool_, _float_,<br>_string_, _array_   | Cast value to _integer_.                                        |
+| [ToString](Cast/ToString.md)                   | _null_, _bool_, _int_,<br>_float_, _Stringable_ | Cast value to _string_.                                         |
 
 ### Comparison sanitizers
 
