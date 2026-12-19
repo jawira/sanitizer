@@ -49,8 +49,8 @@ string, when padding is uneven the extra character goes to the end.</li>
 
 !!! warning
 
-    A `FilterException` is thrown when `padString` is empty and the value needs
-    padding.
+    A `FilterException` is thrown when `padString` is empty or is not valid
+    UTF-8.
 
 ## Examples
 

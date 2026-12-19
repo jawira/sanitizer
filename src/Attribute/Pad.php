@@ -24,11 +24,21 @@ use function str_repeat;
 #[Attribute(Attribute::IS_REPEATABLE | Attribute::TARGET_PROPERTY)]
 class Pad implements CleanerInterface
 {
+  /**
+   * @param int    $length    length of resulting string, in graphemes
+   * @param string $padString string used as pad, normalized to NFC
+   * @param Side   $side      where to apply pad
+   *
+   * @throws FilterException when `$padString` is empty, or is not valid UTF-8
+   */
   public function __construct(
     private int $length,
     private string $padString = ' ',
     private Side $side = Side::Right
-  ) {}
+  ) {
+    '' !== $padString or throw new FilterException('Pad padString must not be empty.');
+    $this->padString = Unicode::normalize($padString, 'Pad padString must be valid UTF-8.');
+  }
 
   /**
    * Only strings can be padded.
@@ -57,21 +67,18 @@ class Pad implements CleanerInterface
     is_string($value) or throw new FilterException('Pad value must be string');
 
     $value = Unicode::normalize($value, 'Pad value must be valid UTF-8.');
-    $padString = Unicode::normalize($this->padString, 'Pad string must be valid UTF-8.');
     $missing = $this->length - $this->length($value);
 
     if ($missing <= 0) {
       return $value;
     }
 
-    $this->length($padString) > 0 or throw new FilterException('Pad string must not be empty.');
-
     return match ($this->side) {
-      Side::Left => $this->repeat($padString, $missing).$value,
-      Side::Right => $value.$this->repeat($padString, $missing),
-      Side::Both => $this->repeat($padString, intdiv($missing, 2))
+      Side::Left => $this->repeat($this->padString, $missing).$value,
+      Side::Right => $value.$this->repeat($this->padString, $missing),
+      Side::Both => $this->repeat($this->padString, intdiv($missing, 2))
                     .$value
-                    .$this->repeat($padString, $missing - intdiv($missing, 2)),
+                    .$this->repeat($this->padString, $missing - intdiv($missing, 2)),
     };
   }
 
