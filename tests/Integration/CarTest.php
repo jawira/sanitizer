@@ -1,8 +1,7 @@
-<?php
+<?php declare(strict_types=1);
 
-namespace Integration;
+namespace Jawira\SanitizerTests\Integration;
 
-use Dummies\Car;
 use Jawira\Sanitizer\Attribute\Absolute;
 use Jawira\Sanitizer\Attribute\AtLeast;
 use Jawira\Sanitizer\Attribute\AtMost;
@@ -11,11 +10,19 @@ use Jawira\Sanitizer\Attribute\Lowercase;
 use Jawira\Sanitizer\Attribute\Slug;
 use Jawira\Sanitizer\Attribute\Trim;
 use Jawira\Sanitizer\Sanitizer;
+use Jawira\Sanitizer\Toolbox\Comparison;
+use Jawira\SanitizerTests\Dummies\Car;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
-
+/**
+ * @internal
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
+ */
 #[CoversClass(Car::class)]
 #[CoversClass(Absolute::class)]
 #[CoversClass(AtLeast::class)]
@@ -25,6 +32,7 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(Slug::class)]
 #[CoversClass(Trim::class)]
 #[CoversClass(Sanitizer::class)]
+#[UsesClass(Comparison::class)]
 class CarTest extends TestCase
 {
   private Sanitizer $sanitizer;
@@ -38,7 +46,7 @@ class CarTest extends TestCase
   public function testCar($code, $codeExpected, $brand, $brandExpected, $year, $yearExpected, $speed, $speedExpected, $odometer, $odometerExpected)
   {
     $car = new Car($code, $brand, $year, $speed, $odometer);
-    /** @var Car $car */
+    // @var Car $car
     $this->sanitizer->sanitize($car);
     $this->assertSame($codeExpected, $car->code);
   }

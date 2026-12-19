@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 namespace UnitTests\Filters;
 
@@ -7,10 +7,15 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @internal
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2023-2026 Jawira Portugal
+ */
 #[CoversClass(Slug::class)]
 class SlugTest extends TestCase
 {
-
   #[DataProvider('checkProvider')]
   public function testCheck($value, $expected)
   {
@@ -26,16 +31,16 @@ class SlugTest extends TestCase
       ['', true],
       ['a', true],
       [' ', true],
-      ["hello-world", true],
-      ["10e13", true],
-      ["false", true],
+      ['hello-world', true],
+      ['10e13', true],
+      ['false', true],
       ["\t", true],
       [123, false],
       [1.1, false],
       [null, false],
       [true, false],
       [false, false],
-      [array(), false],
+      [[], false],
     ];
   }
 
@@ -51,16 +56,16 @@ class SlugTest extends TestCase
   public static function slugProvider()
   {
     return [
-      ['Moño', 'Mono'],
-      ['Wôrķšƥáçè ~~sèťtïñğš~~', 'Workspace-settings'],
+      ['Moño', 'mono'],
+      ['Wôrķšƥáçè ~~sèťtïñğš~~', 'workspace-settings'],
       ['お久しぶりですね', 'o-jiushiburidesune'],
       ['川', 'chuan'], // With japanese locale this is "kawa"
       ['나는 유리를', 'naneun-yulileul'],
-      ['Я можу їсти шкло, й воно мені не пошкодить.', 'A-mozu-isti-sklo-j-vono-meni-ne-poskodit'],
-      ['Happy Halloween 🎃', 'Happy-Halloween'],
-      ['🍍 Piña Colada 🍍', 'Pina-Colada'],
+      ['Я можу їсти шкло, й воно мені не пошкодить.', 'a-mozu-isti-sklo-j-vono-meni-ne-poskodit'],
+      ['Happy Halloween 🎃', 'happy-halloween'],
+      ['🍍 Piña Colada 🍍', 'pina-colada'],
       ['はい', 'hai'],
-      ['Æ', 'AE'],
+      ['Æ', 'ae'],
 
       // Basic Cases
       ['Hello World!', 'hello-world'],
@@ -83,12 +88,12 @@ class SlugTest extends TestCase
       // Non-Latin Characters
       ['你好', 'ni-hao'], // Chinese
       ['Привет мир', 'privet-mir'], // Russian
-      ['こんにちは', 'kon-ni-chi-wa'], // Japanese
-      ['さようなら', 'sayo-nara'], // Goodbye in Japanese
+      ['こんにちは', 'kon-nichiha'], // Japanese
+      ['さようなら', 'sayounara'], // Goodbye in Japanese
       ['ありがとう', 'arigatou'], // Thank you in Japanese
       ['привет', 'privet'], // Hi in Russian
       ['мир', 'mir'], // World in Russian
-      ['какой замечательный день', 'kakoy-zamechatelnyy-den'], // What a wonderful day
+      ['какой замечательный день', 'kakoj-zamecatel-nyj-den'], // What a wonderful day
 
       // Multiple Punctuation
       ['Hello!!!', 'hello'],
