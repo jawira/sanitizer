@@ -43,7 +43,7 @@ class Customer {
     public int $age;
 
     #[Filter\Trim]
-    #[Filter\EmptyStringToNull]
+    #[Filter\NullIf('')]
     public ?string $company;
 }
 ```
